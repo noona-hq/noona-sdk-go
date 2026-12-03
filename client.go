@@ -3094,6 +3094,9 @@ type AdminCompanyUpdate struct {
 	// Whether no-show claims are enabled for this company. When true, activates no-show subscription and requires SSN in marketplace. When false, deactivates no-show claims functionality. Only admins can modify this field.
 	NoshowClaimsEnabled *bool `json:"noshow_claims_enabled,omitempty"`
 
+	// What the company's online payment provider supports. Read-only; ignored on update.
+	PaymentCapabilities *PaymentCapabilities `json:"payment_capabilities,omitempty"`
+
 	// Dynamic mapping of payment reasons to fees. Valid keys include "event", "paylink", "voucher", etc., representing different reasons for payments. Each key maps to a fee represented as a floating-point number.
 	PaymentFees *PaymentFees     `json:"payment_fees,omitempty"`
 	Payments    *PaymentSettings `json:"payments,omitempty"`
@@ -4918,6 +4921,9 @@ type Company struct {
 	Migrations     *CompanyMigrations  `json:"migrations,omitempty"`
 	Name           *string             `json:"name,omitempty"`
 
+	// What the company's online payment provider supports. Read-only; ignored on update.
+	PaymentCapabilities *PaymentCapabilities `json:"payment_capabilities,omitempty"`
+
 	// Dynamic mapping of payment reasons to fees. Valid keys include "event", "paylink", "voucher", etc., representing different reasons for payments. Each key maps to a fee represented as a floating-point number.
 	PaymentFees *PaymentFees     `json:"payment_fees,omitempty"`
 	Payments    *PaymentSettings `json:"payments,omitempty"`
@@ -5388,6 +5394,9 @@ type CompanyResponse struct {
 	Migrations     *CompanyMigrations `json:"migrations,omitempty"`
 	Name           string             `json:"name"`
 
+	// What the company's online payment provider supports. Read-only; ignored on update.
+	PaymentCapabilities *PaymentCapabilities `json:"payment_capabilities,omitempty"`
+
 	// Dynamic mapping of payment reasons to fees. Valid keys include "event", "paylink", "voucher", etc., representing different reasons for payments. Each key maps to a fee represented as a floating-point number.
 	PaymentFees *PaymentFees     `json:"payment_fees,omitempty"`
 	Payments    *PaymentSettings `json:"payments,omitempty"`
@@ -5551,6 +5560,9 @@ type CompanyUpdate struct {
 	Messaging      *CompanyMessaging   `json:"messaging,omitempty"`
 	Migrations     *CompanyMigrations  `json:"migrations,omitempty"`
 	Name           *string             `json:"name,omitempty"`
+
+	// What the company's online payment provider supports. Read-only; ignored on update.
+	PaymentCapabilities *PaymentCapabilities `json:"payment_capabilities,omitempty"`
 
 	// Dynamic mapping of payment reasons to fees. Valid keys include "event", "paylink", "voucher", etc., representing different reasons for payments. Each key maps to a fee represented as a floating-point number.
 	PaymentFees *PaymentFees     `json:"payment_fees,omitempty"`
@@ -10117,6 +10129,14 @@ type PaymentProvider string
 
 // PaymentReason defines model for Payment.Reason.
 type PaymentReason string
+
+// What the company's online payment provider supports. Read-only; ignored on update.
+type PaymentCapabilities struct {
+	// Can the company use the `saved_card` pre-payment type?
+	//
+	// `false` - the online payment provider cannot save a card at booking, so `saved_card` should not be offered.
+	SavedCardPrePayment *bool `json:"saved_card_pre_payment,omitempty"`
+}
 
 // PaymentCreate defines model for PaymentCreate.
 type PaymentCreate struct {
