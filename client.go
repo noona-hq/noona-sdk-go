@@ -2366,16 +2366,16 @@ type Activity struct {
 	Action    *ActivityAction `json:"action,omitempty"`
 	CreatedAt *time.Time      `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	CreatedBy *ExpandableActor `json:"created_by,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer *ExpandableCustomer `json:"customer,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Event *ExpandableEvent `json:"event,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventType *ExpandableEventType `json:"event_type,omitempty"`
 
 	// `reminder_email` is deprecated and refers to the booking confirmation email preference; use `confirmation_email`. `wants_email_reminders` refers to email reminders.
@@ -2384,7 +2384,7 @@ type Activity struct {
 	NewValue *MultiValue    `json:"new_value,omitempty"`
 	OldValue *MultiValue    `json:"old_value,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Payment *ExpandablePayment `json:"payment,omitempty"`
 	Type    *ActivityType      `json:"type,omitempty"`
 }
@@ -2446,7 +2446,7 @@ type Ad struct {
 	// How many of the company's campaigns use this ad: campaigns whose promotables reference it and that have not ended. Ended campaigns are terminal, so they are not counted. Always present; `0` when no campaign uses the ad.
 	CampaignCount int32 `json:"campaign_count"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 	Creative  *AdCreative        `json:"creative,omitempty"`
@@ -2503,14 +2503,14 @@ type AdActionEventTypeType string
 // Mirrors `ServedAdAction` on the marketplace surface. The request form keeps its
 // `_id` fields; only the response references entities, so each can expand.
 type AdActionResponse struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventType *ExpandableEventType `json:"event_type,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	ScheduledEvent *ExpandableScheduledEvent `json:"scheduled_event,omitempty"`
 	Type           AdActionType              `json:"type"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	VoucherTemplate *ExpandableVoucherTemplate `json:"voucher_template,omitempty"`
 }
 
@@ -2545,10 +2545,10 @@ type AdActionVoucherListType string
 
 // AdAttribution defines model for AdAttribution.
 type AdAttribution struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Ad *ExpandableAd `json:"ad,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	AdCampaign *ExpandableAdCampaign `json:"ad_campaign,omitempty"`
 	Placement  *AdPlacementType      `json:"placement,omitempty"`
 	Type       AdAttributionType     `json:"type"`
@@ -2561,7 +2561,7 @@ type AdAttributionType string
 type AdCampaign struct {
 	Budget *AdCampaignBudget `json:"budget,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company     *ExpandableCompany  `json:"company,omitempty"`
 	CreatedAt   *time.Time          `json:"created_at,omitempty"`
 	Id          *string             `json:"id,omitempty"`
@@ -2603,7 +2603,7 @@ type AdCampaignCreate struct {
 type AdCampaignResponse struct {
 	Budget *AdCampaignBudget `json:"budget,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company     *ExpandableCompany  `json:"company,omitempty"`
 	CreatedAt   *time.Time          `json:"created_at,omitempty"`
 	Id          *string             `json:"id,omitempty"`
@@ -2791,7 +2791,7 @@ type AdPerformanceBucket struct {
 
 // Current-window figures for one campaign. Spend is omitted when the campaign's charges mix currencies.
 type AdPerformanceCampaign struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	AdCampaign *ExpandableAdCampaign `json:"ad_campaign,omitempty"`
 
 	// Bookings made from an ad, counted in the hour the booking was made.
@@ -2879,7 +2879,7 @@ type AdPlacementSelectionDiscoveryType string
 // AdPlacementSelectionResponse defines model for AdPlacementSelectionResponse.
 type AdPlacementSelectionResponse struct {
 	Discovery *struct {
-		// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+		// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 		AdPlacement *ExpandableAdPlacement `json:"ad_placement,omitempty"`
 	} `json:"discovery,omitempty"`
 	Type AdPlacementType `json:"type"`
@@ -3082,7 +3082,7 @@ type AdminCompanyUpdate struct {
 	CreatedAt     *time.Time            `json:"created_at,omitempty"`
 	Currency      *interface{}          `json:"currency,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Enterprise *ExpandableEnterprise `json:"enterprise,omitempty"`
 
 	// The order/position of this company within its enterprise. Used for custom sorting of companies.
@@ -3261,7 +3261,7 @@ type AdminMarketplaceAdResponse struct {
 	// How many of the company's campaigns use this ad: campaigns whose promotables reference it and that have not ended. Ended campaigns are terminal, so they are not counted. Always present; `0` when no campaign uses the ad.
 	CampaignCount int32 `json:"campaign_count"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 	Creative  *AdCreative        `json:"creative,omitempty"`
@@ -3275,7 +3275,7 @@ type AdminMarketplaceAdResponse struct {
 	RejectionReason *string                       `json:"rejection_reason,omitempty"`
 	ReviewedAt      *time.Time                    `json:"reviewed_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	ReviewedBy *ExpandableActor `json:"reviewed_by,omitempty"`
 
 	// The ad's state as served, derived on read. Mirrors the review state except for an approved ad whose destination is no longer valid, which reports destination_unavailable — approved is the one state where a dead destination silently stops serving. Writes take AdStatusUpdate (merchants) or AdminAdStatusUpdate (review decisions).
@@ -3722,13 +3722,13 @@ type ApplicationCreatedPaymentType string
 
 // ApplicationEvent defines model for ApplicationEvent.
 type ApplicationEvent struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Application *ExpandableApplication `json:"application,omitempty"`
 	CreatedAt   time.Time              `json:"created_at"`
 	Event       ApplicationEventEvent  `json:"event"`
 	Id          string                 `json:"id"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	PublicCompany *ExpandablePublicCompany `json:"public_company,omitempty"`
 }
 
@@ -3992,11 +3992,11 @@ type BillingProducts []BillingProduct
 
 // BlockedTime defines model for BlockedTime.
 type BlockedTime struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	CreatedBy *ExpandableActor `json:"created_by,omitempty"`
 
 	// Date of blocked time
@@ -4005,14 +4005,14 @@ type BlockedTime struct {
 	// Duration of blocked time from start to end
 	Duration *int32 `json:"duration,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 
 	// End time of blocked time
 	EndsAt *time.Time `json:"ends_at,omitempty"`
 	Id     *string    `json:"id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource *ExpandableResource `json:"resource,omitempty"`
 
 	// [RRULE](https://icalendar.org/iCalendar-RFC-5545/3-3-10-recurrence-rule.html) string for recurring events and blocked times.
@@ -4026,7 +4026,7 @@ type BlockedTime struct {
 	// Count can be any value, but generated events/blocked times past the 2 year mark will be ignored.
 	Rrule *RRuleString `json:"rrule,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Space *ExpandableSpace `json:"space,omitempty"`
 
 	// Start time of blocked time
@@ -4035,17 +4035,17 @@ type BlockedTime struct {
 	Title     *string           `json:"title,omitempty"`
 	UpdatedAt *time.Time        `json:"updated_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	UpdatedBy *ExpandableActor `json:"updated_by,omitempty"`
 }
 
 // BlockedTimeCreate defines model for BlockedTimeCreate.
 type BlockedTimeCreate struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	CreatedBy *ExpandableActor `json:"created_by,omitempty"`
 
 	// Date of blocked time
@@ -4054,14 +4054,14 @@ type BlockedTimeCreate struct {
 	// Duration of blocked time from start to end
 	Duration *int32 `json:"duration,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 
 	// End time of blocked time
 	EndsAt time.Time `json:"ends_at"`
 	Id     *string   `json:"id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource *ExpandableResource `json:"resource,omitempty"`
 
 	// [RRULE](https://icalendar.org/iCalendar-RFC-5545/3-3-10-recurrence-rule.html) string for recurring events and blocked times.
@@ -4075,7 +4075,7 @@ type BlockedTimeCreate struct {
 	// Count can be any value, but generated events/blocked times past the 2 year mark will be ignored.
 	Rrule *RRuleString `json:"rrule,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Space *ExpandableSpace `json:"space,omitempty"`
 
 	// Start time of blocked time
@@ -4084,13 +4084,13 @@ type BlockedTimeCreate struct {
 	Title     *string           `json:"title,omitempty"`
 	UpdatedAt *time.Time        `json:"updated_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	UpdatedBy *ExpandableActor `json:"updated_by,omitempty"`
 }
 
 // BlockedTimeCreateOverrides defines model for BlockedTimeCreateOverrides.
 type BlockedTimeCreateOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company ExpandableCompany `json:"company"`
 
 	// End time of blocked time
@@ -4135,11 +4135,11 @@ type BlockedTimeFilter struct {
 
 // BlockedTimeResponse defines model for BlockedTimeResponse.
 type BlockedTimeResponse struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	CreatedBy *ExpandableActor `json:"created_by,omitempty"`
 
 	// Date of blocked time
@@ -4148,14 +4148,14 @@ type BlockedTimeResponse struct {
 	// Duration of blocked time from start to end
 	Duration *int32 `json:"duration,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 
 	// End time of blocked time
 	EndsAt time.Time `json:"ends_at"`
 	Id     *string   `json:"id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource *ExpandableResource `json:"resource,omitempty"`
 
 	// [RRULE](https://icalendar.org/iCalendar-RFC-5545/3-3-10-recurrence-rule.html) string for recurring events and blocked times.
@@ -4169,7 +4169,7 @@ type BlockedTimeResponse struct {
 	// Count can be any value, but generated events/blocked times past the 2 year mark will be ignored.
 	Rrule *RRuleString `json:"rrule,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Space *ExpandableSpace `json:"space,omitempty"`
 
 	// Start time of blocked time
@@ -4178,17 +4178,17 @@ type BlockedTimeResponse struct {
 	Title     *string          `json:"title,omitempty"`
 	UpdatedAt *time.Time       `json:"updated_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	UpdatedBy *ExpandableActor `json:"updated_by,omitempty"`
 }
 
 // BlockedTimeResponseOverrides defines model for BlockedTimeResponseOverrides.
 type BlockedTimeResponseOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	CreatedBy *ExpandableActor `json:"created_by,omitempty"`
 
 	// Date of blocked time
@@ -4197,14 +4197,14 @@ type BlockedTimeResponseOverrides struct {
 	// Duration of blocked time from start to end
 	Duration *int32 `json:"duration,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 
 	// End time of blocked time
 	EndsAt time.Time `json:"ends_at"`
 	Id     *string   `json:"id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource *ExpandableResource `json:"resource,omitempty"`
 
 	// [RRULE](https://icalendar.org/iCalendar-RFC-5545/3-3-10-recurrence-rule.html) string for recurring events and blocked times.
@@ -4218,7 +4218,7 @@ type BlockedTimeResponseOverrides struct {
 	// Count can be any value, but generated events/blocked times past the 2 year mark will be ignored.
 	Rrule *RRuleString `json:"rrule,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Space *ExpandableSpace `json:"space,omitempty"`
 
 	// Start time of blocked time
@@ -4227,7 +4227,7 @@ type BlockedTimeResponseOverrides struct {
 	Title     *string          `json:"title,omitempty"`
 	UpdatedAt *time.Time       `json:"updated_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	UpdatedBy *ExpandableActor `json:"updated_by,omitempty"`
 }
 
@@ -4239,7 +4239,7 @@ type BlockedTimeUpdate struct {
 	Company   *interface{} `json:"company,omitempty"`
 	CreatedAt *time.Time   `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	CreatedBy *ExpandableActor `json:"created_by,omitempty"`
 
 	// Date of blocked time
@@ -4262,7 +4262,7 @@ type BlockedTimeUpdate struct {
 	Title     *string           `json:"title,omitempty"`
 	UpdatedAt *time.Time        `json:"updated_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	UpdatedBy *ExpandableActor `json:"updated_by,omitempty"`
 }
 
@@ -4355,7 +4355,7 @@ type BookingNotifications struct {
 //
 // The payload is only respected if the `booking_offer` behavior is set to `true`.
 type BookingOffer struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
@@ -4363,7 +4363,7 @@ type BookingOffer struct {
 	DeclinedAt *time.Time `json:"declined_at,omitempty"`
 	DeletedAt  *time.Time `json:"deleted_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Event     *ExpandableEvent `json:"event,omitempty"`
 	ExpiresAt *time.Time       `json:"expires_at,omitempty"`
 	Id        *string          `json:"id,omitempty"`
@@ -4568,7 +4568,7 @@ type CallbackData_Data struct {
 
 // Campaign defines model for Campaign.
 type Campaign struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 	Id        *string            `json:"id,omitempty"`
@@ -4599,7 +4599,7 @@ type CampaignCreate struct {
 
 // CampaignCreateResponse defines model for CampaignCreateResponse.
 type CampaignCreateResponse struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 	Id        *string            `json:"id,omitempty"`
@@ -4916,7 +4916,7 @@ type Company struct {
 	CreatedAt     *time.Time              `json:"created_at,omitempty"`
 	Currency      *CompanyDefaultCurrency `json:"currency,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Enterprise *ExpandableEnterprise `json:"enterprise,omitempty"`
 
 	// The order/position of this company within its enterprise. Used for custom sorting of companies.
@@ -5157,7 +5157,7 @@ type CompanyPOSSettings struct {
 	// Contact email for fiscalization and invoicing.
 	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	DefaultVat *ExpandableVAT `json:"default_vat,omitempty"`
 	EacCode    *string        `json:"eac_code,omitempty"`
 
@@ -5389,7 +5389,7 @@ type CompanyResponse struct {
 	CreatedAt     *time.Time             `json:"created_at,omitempty"`
 	Currency      CompanyDefaultCurrency `json:"currency"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Enterprise ExpandableEnterprise `json:"enterprise"`
 
 	// The order/position of this company within its enterprise. Used for custom sorting of companies.
@@ -5450,7 +5450,7 @@ type CompanyResponseOverrides struct {
 	CreatedAt *time.Time             `json:"created_at,omitempty"`
 	Currency  CompanyDefaultCurrency `json:"currency"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Enterprise  ExpandableEnterprise `json:"enterprise"`
 	Id          *string              `json:"id,omitempty"`
 	Locale      Locale               `json:"locale"`
@@ -5556,7 +5556,7 @@ type CompanyUpdate struct {
 	CreatedAt     *time.Time            `json:"created_at,omitempty"`
 	Currency      *interface{}          `json:"currency,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Enterprise *ExpandableEnterprise `json:"enterprise,omitempty"`
 
 	// The order/position of this company within its enterprise. Used for custom sorting of companies.
@@ -5915,22 +5915,22 @@ type Customer struct {
 	// All different license plates that the customer has used.
 	LicensePlates *[]string `json:"license_plates,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	MarketplaceUser *ExpandableMarketplaceUser `json:"marketplace_user,omitempty"`
 	Name            *string                    `json:"name,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	NextEvent               *ExpandableEvent         `json:"next_event,omitempty"`
 	Notes                   *string                  `json:"notes,omitempty"`
 	Notices                 *Notices                 `json:"notices,omitempty"`
 	NotificationPreferences *NotificationPreferences `json:"notification_preferences,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	ParentMarketplaceUser *ExpandableMarketplaceUser `json:"parent_marketplace_user,omitempty"`
 	PhoneCountryCode      *string                    `json:"phone_country_code,omitempty"`
 	PhoneNumber           *string                    `json:"phone_number,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	PreviousEvent *ExpandableEvent `json:"previous_event,omitempty"`
 	Tags          *CustomerTags    `json:"tags,omitempty"`
 	UpdateOrigin  *string          `json:"update_origin,omitempty"`
@@ -6072,7 +6072,7 @@ type DeletionResult struct {
 
 // Device defines model for Device.
 type Device struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company       ExpandableCompany   `json:"company"`
 	Configuration DeviceConfiguration `json:"configuration"`
 	CreatedAt     *time.Time          `json:"created_at,omitempty"`
@@ -6300,7 +6300,7 @@ type Employee struct {
 	AvailableForBookings *bool                `json:"available_for_bookings,omitempty"`
 	Commissions          *EmployeeCommissions `json:"commissions,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company *ExpandableCompany `json:"company,omitempty"`
 
 	// Use `company` instead
@@ -6339,10 +6339,10 @@ type Employee struct {
 	// This ID is not used by Noona and is not guaranteed to be unique.
 	ReferenceId *string `json:"reference_id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Role *ExpandableRole `json:"role,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	SettlementAccount *ExpandableSettlementAccount `json:"settlement_account,omitempty"`
 	Sms               *EmployeeSMSSettings         `json:"sms,omitempty"`
 	Straumur          *StraumurConnection          `json:"straumur,omitempty"`
@@ -6674,7 +6674,7 @@ type Event struct {
 	// Where the booking or purchase came from, when it can be traced.
 	Attribution *Attribution `json:"attribution,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	BookingOffer           *ExpandableBookingOffer `json:"booking_offer,omitempty"`
 	BookingQuestionAnswers *BookingQuestionAnswers `json:"booking_question_answers,omitempty"`
 
@@ -6691,15 +6691,15 @@ type Event struct {
 	ClaimStatus   *ClaimStatus `json:"claim_status,omitempty"`
 	Comment       *string      `json:"comment,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	CreatedBy        *ExpandableActor      `json:"created_by,omitempty"`
 	CustomProperties *CustomPropertyValues `json:"custom_properties,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer *ExpandableCustomer `json:"customer,omitempty"`
 
 	// A comment that the customer included during a marketplace booking.
@@ -6711,7 +6711,7 @@ type Event struct {
 	DeletedAt    *time.Time `json:"deleted_at,omitempty"`
 	Duration     *int32     `json:"duration,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 
 	// Deprecated, expand employee property instead
@@ -6745,7 +6745,7 @@ type Event struct {
 	// This is only relevant for events that have a no-show fee and the customer has not yet paid it.
 	OutstandingNoShowFee *float64 `json:"outstanding_no_show_fee,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Payment *ExpandablePayment `json:"payment,omitempty"`
 
 	// A property that users can use to pin events.
@@ -6774,10 +6774,10 @@ type Event struct {
 	// Google Reserve with Google conversion tracking data
 	Rwg *RwgConversionTracking `json:"rwg,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Sale *ExpandableSale `json:"sale,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	ScheduledEvent *ExpandableScheduledEvent `json:"scheduled_event,omitempty"`
 
 	// Use resource instead
@@ -6823,7 +6823,7 @@ type Event struct {
 	UpdateOrigin *EventOrigin `json:"update_origin,omitempty"`
 	UpdatedAt    *time.Time   `json:"updated_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	UpdatedBy *ExpandableActor `json:"updated_by,omitempty"`
 
 	// The variations selected for the event during booking flow.
@@ -6861,7 +6861,7 @@ type EventCheckinResult struct {
 	// Where the booking or purchase came from, when it can be traced.
 	Attribution *Attribution `json:"attribution,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	BookingOffer           *ExpandableBookingOffer `json:"booking_offer,omitempty"`
 	BookingQuestionAnswers *BookingQuestionAnswers `json:"booking_question_answers,omitempty"`
 
@@ -6879,15 +6879,15 @@ type EventCheckinResult struct {
 	ClaimStatus           *ClaimStatus `json:"claim_status,omitempty"`
 	Comment               *string      `json:"comment,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	CreatedBy        *ExpandableActor      `json:"created_by,omitempty"`
 	CustomProperties *CustomPropertyValues `json:"custom_properties,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer *ExpandableCustomer `json:"customer,omitempty"`
 
 	// A comment that the customer included during a marketplace booking.
@@ -6899,7 +6899,7 @@ type EventCheckinResult struct {
 	DeletedAt    *time.Time `json:"deleted_at,omitempty"`
 	Duration     *int32     `json:"duration,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 
 	// Deprecated, expand employee property instead
@@ -6933,7 +6933,7 @@ type EventCheckinResult struct {
 	// This is only relevant for events that have a no-show fee and the customer has not yet paid it.
 	OutstandingNoShowFee *float64 `json:"outstanding_no_show_fee,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Payment *ExpandablePayment `json:"payment,omitempty"`
 
 	// A property that users can use to pin events.
@@ -6962,11 +6962,11 @@ type EventCheckinResult struct {
 	// Google Reserve with Google conversion tracking data
 	Rwg *RwgConversionTracking `json:"rwg,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Sale   *ExpandableSale `json:"sale,omitempty"`
 	SaleId *string         `json:"sale_id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	ScheduledEvent *ExpandableScheduledEvent `json:"scheduled_event,omitempty"`
 
 	// Use resource instead
@@ -7018,7 +7018,7 @@ type EventCheckinResult struct {
 	UpdateOrigin *EventOrigin `json:"update_origin,omitempty"`
 	UpdatedAt    *time.Time   `json:"updated_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	UpdatedBy *ExpandableActor `json:"updated_by,omitempty"`
 
 	// The variations selected for the event during booking flow.
@@ -7243,7 +7243,7 @@ type EventOrigins []EventOrigin
 type EventStatus struct {
 	Color *string `json:"color,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 	Default   *bool              `json:"default,omitempty"`
@@ -7288,7 +7288,7 @@ type EventType struct {
 	// Color code for the event
 	Color *string `json:"color,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company     *ExpandableCompany    `json:"company,omitempty"`
 	Connections *EventTypeConnections `json:"connections,omitempty"`
 	CreatedAt   *time.Time            `json:"created_at,omitempty"`
@@ -7310,10 +7310,10 @@ type EventType struct {
 	// Duration of the event type
 	Duration *int32 `json:"duration,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventTypeCategory *ExpandableEventTypeCategory `json:"event_type_category,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventTypeCategoryGroup *ExpandableEventTypeCategoryGroup `json:"event_type_category_group,omitempty"`
 	Id                     *string                           `json:"id,omitempty"`
 
@@ -7360,10 +7360,10 @@ type EventType struct {
 	UpdatedAt         *time.Time           `json:"updated_at,omitempty"`
 	Variations        *EventTypeVariations `json:"variations,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Vat *ExpandableVAT `json:"vat,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	VatCategory *ExpandableIssuerVATCategory `json:"vat_category,omitempty"`
 }
 
@@ -7537,7 +7537,7 @@ type EventTypeFields []EventTypeField
 
 // EventTypeGroup defines model for EventTypeGroup.
 type EventTypeGroup struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company     *ExpandableCompany `json:"company,omitempty"`
 	Description *string            `json:"description,omitempty"`
 
@@ -7555,7 +7555,7 @@ type EventTypeGroup struct {
 	Order             *int32                       `json:"order,omitempty"`
 	OrderedEventTypes *OrderedExpandableEventTypes `json:"ordered_event_types,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	ParentEventTypeGroup *ExpandableEventTypeGroup `json:"parent_event_type_group,omitempty"`
 	Title                *string                   `json:"title,omitempty"`
 
@@ -7600,7 +7600,7 @@ type EventTypeGroups []EventTypeGroup
 type EventTypePreference struct {
 	CustomDuration *CustomDuration `json:"custom_duration,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventType *ExpandableEventType `json:"event_type,omitempty"`
 
 	// If true, resource can set custom duration for this event type.
@@ -7849,37 +7849,37 @@ type EventsMetricsFilter struct {
 	To       time.Time `json:"to"`
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableActor struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableAd struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableAdCampaign struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableAdPlacement struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableApp struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableApplication struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableBookingOffer struct {
 	union json.RawMessage
 }
@@ -7887,7 +7887,7 @@ type ExpandableBookingOffer struct {
 // ExpandableBookingOffers defines model for ExpandableBookingOffers.
 type ExpandableBookingOffers []ExpandableBookingOffer
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableClaim struct {
 	union json.RawMessage
 }
@@ -7895,12 +7895,12 @@ type ExpandableClaim struct {
 // ExpandableCompanies defines model for ExpandableCompanies.
 type ExpandableCompanies []ExpandableCompany
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableCompany struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableCustomer struct {
 	union json.RawMessage
 }
@@ -7916,7 +7916,7 @@ type ExpandableCustomerGroups []ExpandableCustomerGroup
 // ExpandableCustomers defines model for ExpandableCustomers.
 type ExpandableCustomers []ExpandableCustomer
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableEmployee struct {
 	union json.RawMessage
 }
@@ -7924,32 +7924,32 @@ type ExpandableEmployee struct {
 // ExpandableEmployees defines model for ExpandableEmployees.
 type ExpandableEmployees []ExpandableEmployee
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableEnterprise struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableEvent struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableEventType struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableEventTypeCategory struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableEventTypeCategoryGroup struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableEventTypeGroup struct {
 	union json.RawMessage
 }
@@ -7957,22 +7957,22 @@ type ExpandableEventTypeGroup struct {
 // ExpandableEventTypes defines model for ExpandableEventTypes.
 type ExpandableEventTypes []ExpandableEventType
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableGoogleCalendarConnection struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableIssuer struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableIssuerVATCategory struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableLineItem struct {
 	union json.RawMessage
 }
@@ -7980,22 +7980,22 @@ type ExpandableLineItem struct {
 // ExpandableLineItems defines model for ExpandableLineItems.
 type ExpandableLineItems []ExpandableLineItem
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableMarketplaceUser struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandablePayment struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandablePaymentMethod struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableProduct struct {
 	union json.RawMessage
 }
@@ -8003,17 +8003,17 @@ type ExpandableProduct struct {
 // ExpandablePublicCompanies defines model for ExpandablePublicCompanies.
 type ExpandablePublicCompanies []ExpandablePublicCompany
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandablePublicCompany struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableResource struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableResourceGroup struct {
 	union json.RawMessage
 }
@@ -8021,57 +8021,57 @@ type ExpandableResourceGroup struct {
 // ExpandableResources defines model for ExpandableResources.
 type ExpandableResources []ExpandableResource
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableRole struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableSale struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableScheduledEvent struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableSettlementAccount struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableSpace struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableSubtransaction struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableTransaction struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableVAT struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableVoucher struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableVoucherTemplate struct {
 	union json.RawMessage
 }
 
-// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 type ExpandableWebhook struct {
 	union json.RawMessage
 }
@@ -8131,7 +8131,7 @@ type FavoriteCallToActionType string
 type File struct {
 	Bytes int64 `json:"bytes"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
@@ -8151,7 +8151,7 @@ type FileSignedURL struct {
 type FileWithSignedURL struct {
 	Bytes int64 `json:"bytes"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
@@ -8676,7 +8676,7 @@ type Issuer struct {
 	// Business Identification Number
 	Bin *string `json:"bin,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	DefaultVat *ExpandableVAT `json:"default_vat,omitempty"`
 
 	// Extra information to include on invoices.
@@ -8721,12 +8721,12 @@ type IssuerCzechEETSettings struct {
 
 // IssuerVATAssignment defines model for IssuerVATAssignment.
 type IssuerVATAssignment struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt time.Time         `json:"created_at"`
 	Id        string            `json:"id"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Issuer *ExpandableIssuer `json:"issuer,omitempty"`
 	ItemId string            `json:"item_id"`
 
@@ -8735,7 +8735,7 @@ type IssuerVATAssignment struct {
 	Order     int32                       `json:"order"`
 	UpdatedAt time.Time                   `json:"updated_at"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	VatCategory ExpandableIssuerVATCategory `json:"vat_category"`
 }
 
@@ -8783,7 +8783,7 @@ type IssuerVATCategories []IssuerVATCategory
 type IssuerVATCategory struct {
 	Available bool `json:"available"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt time.Time         `json:"created_at"`
 	Default   bool              `json:"default"`
@@ -8791,14 +8791,14 @@ type IssuerVATCategory struct {
 	Enabled   bool              `json:"enabled"`
 	Id        string            `json:"id"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Issuer                     *ExpandableIssuer `json:"issuer,omitempty"`
 	LocaleKey                  *string           `json:"locale_key,omitempty"`
 	Order                      int32             `json:"order"`
 	Ratio                      float64           `json:"ratio"`
 	RequiresTaxExemptionReason bool              `json:"requires_tax_exemption_reason"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	SourceVat          *ExpandableVAT                 `json:"source_vat,omitempty"`
 	System             bool                           `json:"system"`
 	TaxExemptionReason *string                        `json:"tax_exemption_reason,omitempty"`
@@ -8834,22 +8834,22 @@ type IssuerVATCategoryVATTreatment string
 
 // IssuerVATDefault defines model for IssuerVATDefault.
 type IssuerVATDefault struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt time.Time         `json:"created_at"`
 	Id        string            `json:"id"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Issuer *ExpandableIssuer `json:"issuer,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	ProductVatCategory ExpandableIssuerVATCategory `json:"product_vat_category"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	ServiceVatCategory ExpandableIssuerVATCategory `json:"service_vat_category"`
 	UpdatedAt          time.Time                   `json:"updated_at"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	VatCategory ExpandableIssuerVATCategory `json:"vat_category"`
 }
 
@@ -8944,27 +8944,27 @@ type LineItem struct {
 	// ID of the employee that booked the service on the appointment linked to the transaction. This is used to calculate commissions for the employee that booked the service.
 	BookedBy *string `json:"booked_by,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Claim *ExpandableClaim `json:"claim,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company *ExpandableCompany `json:"company,omitempty"`
 
 	// Discount percentage
 	Discount *float64 `json:"discount,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 	Event    *string             `json:"event,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventType *ExpandableEventType `json:"event_type,omitempty"`
 	Id        *string              `json:"id,omitempty"`
 
 	// True if the item was returned. Quantity and all amounts are positive for returning items.
 	IsReturning *bool `json:"is_returning,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Product  *ExpandableProduct `json:"product,omitempty"`
 	Quantity *int32             `json:"quantity,omitempty"`
 
@@ -9008,7 +9008,7 @@ type LineItemVoucher struct {
 	Data *LineItemVoucherData `json:"data,omitempty"`
 	Id   *string              `json:"id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Voucher *ExpandableVoucher `json:"voucher,omitempty"`
 }
 
@@ -9130,13 +9130,13 @@ type MaxTotalPaxRuleType string
 
 // Memo defines model for Memo.
 type Memo struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	Content   *string            `json:"content,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 	Date      *string            `json:"date,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee  *ExpandableEmployee `json:"employee,omitempty"`
 	Id        *string             `json:"id,omitempty"`
 	Title     *string             `json:"title,omitempty"`
@@ -9145,13 +9145,13 @@ type Memo struct {
 
 // MemoCreate defines model for MemoCreate.
 type MemoCreate struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	Content   *string           `json:"content,omitempty"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 	Date      *string           `json:"date,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee  *ExpandableEmployee `json:"employee,omitempty"`
 	Id        *string             `json:"id,omitempty"`
 	Title     string              `json:"title"`
@@ -9160,12 +9160,12 @@ type MemoCreate struct {
 
 // MemoCreateOverrides defines model for MemoCreateOverrides.
 type MemoCreateOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company ExpandableCompany `json:"company"`
 	Content *string           `json:"content,omitempty"`
 	Date    *string           `json:"date,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 	Title    string              `json:"title"`
 }
@@ -9178,13 +9178,13 @@ type MemoFilter struct {
 
 // MemoResponse defines model for MemoResponse.
 type MemoResponse struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	Content   *string           `json:"content,omitempty"`
 	CreatedAt time.Time         `json:"created_at"`
 	Date      *string           `json:"date,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee  *ExpandableEmployee `json:"employee,omitempty"`
 	Id        string              `json:"id"`
 	Title     string              `json:"title"`
@@ -9193,13 +9193,13 @@ type MemoResponse struct {
 
 // MemoResponseOverrides defines model for MemoResponseOverrides.
 type MemoResponseOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	Content   *string           `json:"content,omitempty"`
 	CreatedAt time.Time         `json:"created_at"`
 	Date      *string           `json:"date,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee  *ExpandableEmployee `json:"employee,omitempty"`
 	Id        string              `json:"id"`
 	Title     string              `json:"title"`
@@ -9213,7 +9213,7 @@ type MemoUpdate struct {
 	CreatedAt *time.Time   `json:"created_at,omitempty"`
 	Date      *string      `json:"date,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee  *ExpandableEmployee `json:"employee,omitempty"`
 	Id        *string             `json:"id,omitempty"`
 	Title     *string             `json:"title,omitempty"`
@@ -9226,7 +9226,7 @@ type MemoUpdateOverrides struct {
 	Content *string      `json:"content,omitempty"`
 	Date    *string      `json:"date,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 	Title    *string             `json:"title,omitempty"`
 }
@@ -10034,7 +10034,7 @@ type Order int32
 
 // OrderedExpandableEventType defines model for OrderedExpandableEventType.
 type OrderedExpandableEventType struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventType *ExpandableEventType `json:"event_type,omitempty"`
 
 	// Used to control order in list hierarchy.
@@ -10075,7 +10075,7 @@ type OrderedProduct struct {
 	Title              *string `json:"title,omitempty"`
 	UpdatedAt          *int32  `json:"updated_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	VatCategory *ExpandableIssuerVATCategory `json:"vat_category,omitempty"`
 
 	// Id of VAT to use for product
@@ -10110,22 +10110,22 @@ type PaxStatuses map[string]map[string]PaxStatus
 type Payment struct {
 	Amount *float64 `json:"amount,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 	Currency  *string            `json:"currency,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer *ExpandableCustomer `json:"customer,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Event *ExpandableEvent `json:"event,omitempty"`
 	Id    *string          `json:"id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	MarketplaceUser *ExpandableMarketplaceUser `json:"marketplace_user,omitempty"`
 
 	// The provider that processed the payment. The `teya` value is the retired
@@ -10238,7 +10238,7 @@ type PaymentMethod struct {
 type PaymentMethodInstance struct {
 	Available bool `json:"available"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt time.Time         `json:"created_at"`
 	Enabled   bool              `json:"enabled"`
@@ -10246,7 +10246,7 @@ type PaymentMethodInstance struct {
 	IsCustom  *bool             `json:"is_custom,omitempty"`
 	Order     int32             `json:"order"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	PaymentMethod     ExpandablePaymentMethod `json:"payment_method"`
 	Title             string                  `json:"title"`
 	TitleTranslations *map[string]string      `json:"title_translations,omitempty"`
@@ -10327,7 +10327,7 @@ type PaymentSettings struct {
 	// - `saved_card` - The customer's card details are stored and the pre-payment amount is charged in case of a no-show.
 	PrePaymentType *PaymentSettingsPrePaymentType `json:"pre_payment_type,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	SettlementAccount *ExpandableSettlementAccount `json:"settlement_account,omitempty"`
 }
 
@@ -10692,7 +10692,7 @@ type Product struct {
 	Title              *string `json:"title,omitempty"`
 	UpdatedAt          *int32  `json:"updated_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	VatCategory *ExpandableIssuerVATCategory `json:"vat_category,omitempty"`
 
 	// Id of VAT to use for product
@@ -10901,7 +10901,7 @@ type PromoCodeValidationErrorCode string
 
 // Flat and type-discriminated, like AdActionResponse: the expand framework can resolve a union only at the end of a path, so a oneOf wrapper here would make `ad` unexpandable.
 type Promotable struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Ad   *ExpandableAd  `json:"ad,omitempty"`
 	Type PromotableType `json:"type"`
 }
@@ -11051,7 +11051,7 @@ type Reminder struct {
 	// Whether the reminder is active or inactive
 	Active *bool `json:"active,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
@@ -11229,7 +11229,7 @@ type Resource struct {
 	// A booking interval is set on the company level but can be overridden on the resource/employee level.
 	BookingInterval *BookingInterval `json:"booking_interval,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company     *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt   *time.Time         `json:"created_at,omitempty"`
 	Description *string            `json:"description,omitempty"`
@@ -11266,7 +11266,7 @@ type Resource struct {
 	// The reference ID of the resource.
 	ReferenceId *string `json:"reference_id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	ResourceGroup *ExpandableResourceGroup `json:"resource_group,omitempty"`
 	SubResources  *[]string                `json:"sub_resources,omitempty"`
 	Type          *ResourceType            `json:"type,omitempty"`
@@ -11281,7 +11281,7 @@ type ResourceFields []ResourceField
 
 // ResourceGroup defines model for ResourceGroup.
 type ResourceGroup struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany   `json:"company,omitempty"`
 	CreatedAt *time.Time           `json:"created_at,omitempty"`
 	Id        *string              `json:"id,omitempty"`
@@ -11293,7 +11293,7 @@ type ResourceGroup struct {
 
 // ResourceGroupCreate defines model for ResourceGroupCreate.
 type ResourceGroupCreate struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany    `json:"company"`
 	CreatedAt *time.Time           `json:"created_at,omitempty"`
 	Id        *string              `json:"id,omitempty"`
@@ -11305,14 +11305,14 @@ type ResourceGroupCreate struct {
 
 // ResourceGroupCreateOverrides defines model for ResourceGroupCreateOverrides.
 type ResourceGroupCreateOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company ExpandableCompany `json:"company"`
 	Title   string            `json:"title"`
 }
 
 // ResourceGroupResponse defines model for ResourceGroupResponse.
 type ResourceGroupResponse struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany   `json:"company"`
 	CreatedAt *time.Time          `json:"created_at,omitempty"`
 	Id        *string             `json:"id,omitempty"`
@@ -11324,7 +11324,7 @@ type ResourceGroupResponse struct {
 
 // ResourceGroupResponseOverrides defines model for ResourceGroupResponseOverrides.
 type ResourceGroupResponseOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany   `json:"company"`
 	CreatedAt *time.Time          `json:"created_at,omitempty"`
 	Id        *string             `json:"id,omitempty"`
@@ -11442,7 +11442,7 @@ type RuleInterval struct {
 
 // RuleSet defines model for RuleSet.
 type RuleSet struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
@@ -11566,7 +11566,7 @@ type RuleSetFilter struct {
 
 // RuleSetResponse defines model for RuleSetResponse.
 type RuleSetResponse struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
@@ -11611,7 +11611,7 @@ type RuleSetResponse struct {
 
 // RuleSetResponseOverrides defines model for RuleSetResponseOverrides.
 type RuleSetResponseOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
@@ -11648,7 +11648,7 @@ type RuleSetResponseOverrides struct {
 
 // RuleSetTemplate defines model for RuleSetTemplate.
 type RuleSetTemplate struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
@@ -11722,7 +11722,7 @@ type RuleSetTemplateCreateOverrides struct {
 
 // RuleSetTemplateResponse defines model for RuleSetTemplateResponse.
 type RuleSetTemplateResponse struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
@@ -11754,7 +11754,7 @@ type RuleSetTemplateResponse struct {
 
 // RuleSetTemplateResponseOverrides defines model for RuleSetTemplateResponseOverrides.
 type RuleSetTemplateResponseOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
@@ -11903,14 +11903,14 @@ type SMSFilter struct {
 type SMSMessage struct {
 	Body *string `json:"body,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee *ExpandableEmployee `json:"employee,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Event            *ExpandableEvent `json:"event,omitempty"`
 	Id               *string          `json:"id,omitempty"`
 	PhoneCountryCode *string          `json:"phone_country_code,omitempty"`
@@ -11983,11 +11983,11 @@ type SMSPricing struct {
 
 // Sale defines model for Sale.
 type Sale struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer     *ExpandableCustomer      `json:"customer,omitempty"`
 	Events       *[]ExpandableEvent       `json:"events,omitempty"`
 	Id           *string                  `json:"id,omitempty"`
@@ -12225,7 +12225,7 @@ type ScheduledEvent struct {
 	// The key is the language code, and the value is the translated string.
 	BookingSuccessMessageTranslations *TranslationMap `json:"booking_success_message_translations,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
@@ -12361,7 +12361,7 @@ type ScheduledEventTier struct {
 	TaxExemptionReason *string                   `json:"tax_exemption_reason,omitempty"`
 	Variations         []ScheduledEventVariation `json:"variations"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Vat *ExpandableVAT `json:"vat,omitempty"`
 }
 
@@ -12420,7 +12420,7 @@ type ScheduledEventTierResponse struct {
 	TaxExemptionReason *string                            `json:"tax_exemption_reason,omitempty"`
 	Variations         *[]ScheduledEventVariationResponse `json:"variations,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Vat *ExpandableVAT `json:"vat,omitempty"`
 }
 
@@ -12664,7 +12664,7 @@ type Space struct {
 	// A booking interval is set on the company level but can be overridden on the resource/employee level.
 	BookingInterval *BookingInterval `json:"booking_interval,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company *ExpandableCompany `json:"company,omitempty"`
 
 	// Use `company` instead.
@@ -12706,7 +12706,7 @@ type SpacesFilter struct {
 
 // StaffGroup defines model for StaffGroup.
 type StaffGroup struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany   `json:"company,omitempty"`
 	CreatedAt *time.Time           `json:"created_at,omitempty"`
 	Employees *ExpandableEmployees `json:"employees,omitempty"`
@@ -12718,7 +12718,7 @@ type StaffGroup struct {
 
 // StaffGroupCreate defines model for StaffGroupCreate.
 type StaffGroupCreate struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany    `json:"company"`
 	CreatedAt *time.Time           `json:"created_at,omitempty"`
 	Employees *ExpandableEmployees `json:"employees,omitempty"`
@@ -12730,14 +12730,14 @@ type StaffGroupCreate struct {
 
 // StaffGroupCreateOverrides defines model for StaffGroupCreateOverrides.
 type StaffGroupCreateOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company ExpandableCompany `json:"company"`
 	Title   string            `json:"title"`
 }
 
 // StaffGroupResponse defines model for StaffGroupResponse.
 type StaffGroupResponse struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany   `json:"company"`
 	CreatedAt *time.Time          `json:"created_at,omitempty"`
 	Employees ExpandableEmployees `json:"employees"`
@@ -12749,7 +12749,7 @@ type StaffGroupResponse struct {
 
 // StaffGroupResponseOverrides defines model for StaffGroupResponseOverrides.
 type StaffGroupResponseOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany   `json:"company"`
 	CreatedAt *time.Time          `json:"created_at,omitempty"`
 	Employees ExpandableEmployees `json:"employees"`
@@ -12851,7 +12851,7 @@ type StraumurEcomCredentials struct {
 
 // StraumurTerminalOption defines model for StraumurTerminalOption.
 type StraumurTerminalOption struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Issuer *ExpandableIssuer `json:"issuer,omitempty"`
 
 	// Adyen unique device ID
@@ -13281,7 +13281,7 @@ type Terminal struct {
 	Description *string `json:"description,omitempty"`
 	Id          *string `json:"id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Issuer             *ExpandableIssuer `json:"issuer,omitempty"`
 	Model              *string           `json:"model,omitempty"`
 	Provider           *TerminalProvider `json:"provider,omitempty"`
@@ -13351,7 +13351,7 @@ type TimeSlot struct {
 
 // TimeSlotReservation defines model for TimeSlotReservation.
 type TimeSlotReservation struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
@@ -13359,7 +13359,7 @@ type TimeSlotReservation struct {
 	Date     *string `json:"date,omitempty"`
 	Duration *int32  `json:"duration,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee    `json:"employee,omitempty"`
 	EndsAt     *time.Time             `json:"ends_at,omitempty"`
 	EventTypes *[]ExpandableEventType `json:"event_types,omitempty"`
@@ -13367,7 +13367,7 @@ type TimeSlotReservation struct {
 	Id         *string                `json:"id,omitempty"`
 	Resources  *ExpandableResources   `json:"resources,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Space     *ExpandableSpace `json:"space,omitempty"`
 	StartsAt  *time.Time       `json:"starts_at,omitempty"`
 	UpdatedAt *time.Time       `json:"updated_at,omitempty"`
@@ -13433,7 +13433,7 @@ type TotalBookingsVariation struct {
 
 // Transaction defines model for Transaction.
 type Transaction struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company     *ExpandableCompany `json:"company,omitempty"`
 	CompletedAt *time.Time         `json:"completed_at,omitempty"`
 	CreatedAt   *time.Time         `json:"created_at,omitempty"`
@@ -13487,7 +13487,7 @@ type Transaction struct {
 	// References refunds for this transaction.
 	Refunds *[]string `json:"refunds,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Sale            *ExpandableSale             `json:"sale,omitempty"`
 	Status          *TransactionStatus          `json:"status,omitempty"`
 	Subtransactions *[]ExpandableSubtransaction `json:"subtransactions,omitempty"`
@@ -13678,7 +13678,7 @@ type UpdateVerificationStatus string
 
 // User defines model for User.
 type User struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	ActiveCompany  *ExpandableCompany   `json:"active_company,omitempty"`
 	Companies      *ExpandableCompanies `json:"companies,omitempty"`
 	Connections    *UserConnections     `json:"connections,omitempty"`
@@ -13716,7 +13716,7 @@ type UserConnections struct {
 
 // UserConnectionsGoogle defines model for UserConnectionsGoogle.
 type UserConnectionsGoogle struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	CalendarConnection *ExpandableGoogleCalendarConnection `json:"calendar_connection,omitempty"`
 
 	// Whether the user has connected their Google account.
@@ -13826,7 +13826,7 @@ type UserPOSSettings struct {
 	// Contact email for fiscalization and invoicing.
 	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	DefaultVat *ExpandableVAT `json:"default_vat,omitempty"`
 
 	// Whether the user is issuing their own invoices or not.
@@ -14026,7 +14026,7 @@ type VerifoneTerminalOption struct {
 	// Terminal payment application software version
 	DeviceSoftwareVersion *string `json:"deviceSoftwareVersion,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Issuer *ExpandableIssuer `json:"issuer,omitempty"`
 
 	// Merchant ID (entityUID) for this terminal
@@ -14074,12 +14074,12 @@ type Voucher struct {
 	Code  *string `json:"code,omitempty"`
 	Color *string `json:"color,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 	Currency  *string            `json:"currency,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer  *ExpandableCustomer `json:"customer,omitempty"`
 	Data      *VoucherData        `json:"data,omitempty"`
 	DeletedAt *time.Time          `json:"deleted_at,omitempty"`
@@ -14091,7 +14091,7 @@ type Voucher struct {
 	Expiration *time.Time `json:"expiration,omitempty"`
 	Id         *string    `json:"id,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	MarketplaceUser  *ExpandableMarketplaceUser `json:"marketplace_user,omitempty"`
 	Message          *string                    `json:"message,omitempty"`
 	Name             *string                    `json:"name,omitempty"`
@@ -14101,7 +14101,7 @@ type Voucher struct {
 	PhoneNumber *string        `json:"phone_number,omitempty"`
 	Status      *VoucherStatus `json:"status,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Template     *ExpandableVoucherTemplate `json:"template,omitempty"`
 	Transactions *[]VoucherTransaction      `json:"transactions,omitempty"`
 	UpdatedAt    *time.Time                 `json:"updated_at,omitempty"`
@@ -14216,7 +14216,7 @@ type VoucherTemplate struct {
 	// The key is the language code, and the value is the translated string.
 	DescriptionTranslations *TranslationMap `json:"description_translations,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventType                     *ExpandableEventType `json:"event_type,omitempty"`
 	ExpirationMonthsAfterPurchase *int32               `json:"expiration_months_after_purchase,omitempty"`
 	Id                            *string              `json:"id,omitempty"`
@@ -14265,7 +14265,7 @@ type VoucherTemplateCreate struct {
 	// The key is the language code, and the value is the translated string.
 	DescriptionTranslations *TranslationMap `json:"description_translations,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventType                     *ExpandableEventType `json:"event_type,omitempty"`
 	ExpirationMonthsAfterPurchase *int32               `json:"expiration_months_after_purchase,omitempty"`
 	Id                            *string              `json:"id,omitempty"`
@@ -14307,7 +14307,7 @@ type VoucherTemplateCreateOverrides struct {
 	Company  string  `json:"company"`
 	Currency string  `json:"currency"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventType     *ExpandableEventType                `json:"event_type,omitempty"`
 	SessionsTotal *int32                              `json:"sessions_total,omitempty"`
 	Type          *VoucherTemplateCreateOverridesType `json:"type,omitempty"`
@@ -14342,7 +14342,7 @@ type VoucherTemplateResponse struct {
 	// The key is the language code, and the value is the translated string.
 	DescriptionTranslations *TranslationMap `json:"description_translations,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventType                     *ExpandableEventType `json:"event_type,omitempty"`
 	ExpirationMonthsAfterPurchase *int32               `json:"expiration_months_after_purchase,omitempty"`
 	Id                            *string              `json:"id,omitempty"`
@@ -14385,7 +14385,7 @@ type VoucherTemplateResponseOverrides struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	Currency  string     `json:"currency"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	EventType     *ExpandableEventType `json:"event_type,omitempty"`
 	Id            *string              `json:"id,omitempty"`
 	SessionsTotal *int32               `json:"sessions_total,omitempty"`
@@ -14461,7 +14461,7 @@ type VoucherTransaction struct {
 	Amount    *float64   `json:"amount,omitempty"`
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	CreatedBy *ExpandableActor          `json:"created_by,omitempty"`
 	Origin    *VoucherTransactionOrigin `json:"origin,omitempty"`
 }
@@ -14506,14 +14506,14 @@ type WaitlistEntriesResponse []WaitlistEntryResponse
 type WaitlistEntry struct {
 	BookingOffers *ExpandableBookingOffers `json:"booking_offers,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   *ExpandableCompany `json:"company,omitempty"`
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer *ExpandableCustomer `json:"customer,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee    `json:"employee,omitempty"`
 	EventTypes *[]ExpandableEventType `json:"event_types,omitempty"`
 	ExpiresAt  *time.Time             `json:"expires_at,omitempty"`
@@ -14524,7 +14524,7 @@ type WaitlistEntry struct {
 	NumberOfGuests *int32          `json:"number_of_guests,omitempty"`
 	PreferredTimes *PreferredTimes `json:"preferred_times,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource  *ExpandableResource `json:"resource,omitempty"`
 	UpdatedAt *time.Time          `json:"updated_at,omitempty"`
 }
@@ -14533,14 +14533,14 @@ type WaitlistEntry struct {
 type WaitlistEntryCreate struct {
 	BookingOffers *ExpandableBookingOffers `json:"booking_offers,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer ExpandableCustomer `json:"customer"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee   `json:"employee,omitempty"`
 	EventTypes []ExpandableEventType `json:"event_types"`
 	ExpiresAt  *time.Time            `json:"expires_at,omitempty"`
@@ -14551,20 +14551,20 @@ type WaitlistEntryCreate struct {
 	NumberOfGuests *int32           `json:"number_of_guests,omitempty"`
 	PreferredTimes *[]PreferredTime `json:"preferred_times,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource  *ExpandableResource `json:"resource,omitempty"`
 	UpdatedAt *time.Time          `json:"updated_at,omitempty"`
 }
 
 // WaitlistEntryCreateOverrides defines model for WaitlistEntryCreateOverrides.
 type WaitlistEntryCreateOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company ExpandableCompany `json:"company"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer ExpandableCustomer `json:"customer"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee   `json:"employee,omitempty"`
 	EventTypes []ExpandableEventType `json:"event_types"`
 	Notes      *string               `json:"notes,omitempty"`
@@ -14573,7 +14573,7 @@ type WaitlistEntryCreateOverrides struct {
 	NumberOfGuests *int32           `json:"number_of_guests,omitempty"`
 	PreferredTimes *[]PreferredTime `json:"preferred_times,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource *ExpandableResource `json:"resource,omitempty"`
 }
 
@@ -14587,14 +14587,14 @@ type WaitlistEntryFields []WaitlistEntryField
 type WaitlistEntryResponse struct {
 	BookingOffers *ExpandableBookingOffers `json:"booking_offers,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt time.Time         `json:"created_at"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer ExpandableCustomer `json:"customer"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee   `json:"employee,omitempty"`
 	EventTypes []ExpandableEventType `json:"event_types"`
 	ExpiresAt  *time.Time            `json:"expires_at,omitempty"`
@@ -14605,21 +14605,21 @@ type WaitlistEntryResponse struct {
 	NumberOfGuests *int32           `json:"number_of_guests,omitempty"`
 	PreferredTimes *[]PreferredTime `json:"preferred_times,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource  *ExpandableResource `json:"resource,omitempty"`
 	UpdatedAt time.Time           `json:"updated_at"`
 }
 
 // WaitlistEntryResponseOverrides defines model for WaitlistEntryResponseOverrides.
 type WaitlistEntryResponseOverrides struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company   ExpandableCompany `json:"company"`
 	CreatedAt time.Time         `json:"created_at"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer ExpandableCustomer `json:"customer"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee   `json:"employee,omitempty"`
 	EventTypes []ExpandableEventType `json:"event_types"`
 	Id         string                `json:"id"`
@@ -14629,7 +14629,7 @@ type WaitlistEntryResponseOverrides struct {
 	NumberOfGuests *int32           `json:"number_of_guests,omitempty"`
 	PreferredTimes *[]PreferredTime `json:"preferred_times,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource  *ExpandableResource `json:"resource,omitempty"`
 	UpdatedAt time.Time           `json:"updated_at"`
 }
@@ -14640,10 +14640,10 @@ type WaitlistEntryUpdate struct {
 	Company       *interface{}             `json:"company,omitempty"`
 	CreatedAt     *time.Time               `json:"created_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer *ExpandableCustomer `json:"customer,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee    `json:"employee,omitempty"`
 	EventTypes *[]ExpandableEventType `json:"event_types,omitempty"`
 	ExpiresAt  *time.Time             `json:"expires_at,omitempty"`
@@ -14654,7 +14654,7 @@ type WaitlistEntryUpdate struct {
 	NumberOfGuests *int32           `json:"number_of_guests,omitempty"`
 	PreferredTimes *[]PreferredTime `json:"preferred_times,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource  *ExpandableResource `json:"resource,omitempty"`
 	UpdatedAt *time.Time          `json:"updated_at,omitempty"`
 }
@@ -14663,10 +14663,10 @@ type WaitlistEntryUpdate struct {
 type WaitlistEntryUpdateOverrides struct {
 	Company *interface{} `json:"company,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Customer *ExpandableCustomer `json:"customer,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee    `json:"employee,omitempty"`
 	EventTypes *[]ExpandableEventType `json:"event_types,omitempty"`
 	Notes      *string                `json:"notes,omitempty"`
@@ -14675,7 +14675,7 @@ type WaitlistEntryUpdateOverrides struct {
 	NumberOfGuests *int32           `json:"number_of_guests,omitempty"`
 	PreferredTimes *[]PreferredTime `json:"preferred_times,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Resource *ExpandableResource `json:"resource,omitempty"`
 }
 
@@ -14704,14 +14704,14 @@ type WaitlistNotifications struct {
 
 // Webhook defines model for Webhook.
 type Webhook struct {
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	App *ExpandableApp `json:"app,omitempty"`
 
 	// When the webhook was auto-disabled by the delivery service.
 	AutoDisabledAt *time.Time `json:"auto_disabled_at,omitempty"`
 	CallbackUrl    *string    `json:"callback_url,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company *ExpandableCompany `json:"company,omitempty"`
 
 	// Number of consecutive failed delivery attempts since the last success. Reset on success.
@@ -14753,7 +14753,7 @@ type WebhookHeaders []WebhookHeader
 type WebhookInvocation struct {
 	CallbackUrl *string `json:"callback_url,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Company     *ExpandableCompany          `json:"company,omitempty"`
 	CreatedAt   *time.Time                  `json:"created_at,omitempty"`
 	Event       *WebhookEvent               `json:"event,omitempty"`
@@ -14763,7 +14763,7 @@ type WebhookInvocation struct {
 	Success     *bool                       `json:"success,omitempty"`
 	UpdatedAt   *time.Time                  `json:"updated_at,omitempty"`
 
-	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Webhook *ExpandableWebhook `json:"webhook,omitempty"`
 }
 
@@ -14891,7 +14891,7 @@ type ListBlockedTimeActivitiesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -14900,7 +14900,7 @@ type ListCustomerActivitiesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -14909,7 +14909,7 @@ type ListEventTypeActivitiesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -14918,7 +14918,7 @@ type ListEventActivitiesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -14927,7 +14927,7 @@ type ListPaymentActivitiesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -14939,7 +14939,7 @@ type CreateAdPreviewTokenParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -14951,7 +14951,7 @@ type CreateAdCampaignParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -14960,7 +14960,7 @@ type DeleteAdCampaignParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -14969,7 +14969,7 @@ type GetAdCampaignParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -14981,7 +14981,7 @@ type UpdateAdCampaignParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -14993,7 +14993,7 @@ type AdminCreateAdPreviewTokenParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15008,7 +15008,7 @@ type AdminListCompaniesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Search companies by name (case-insensitive partial match)
@@ -15023,7 +15023,7 @@ type AdminDeleteCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15032,7 +15032,7 @@ type AdminGetCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15044,7 +15044,7 @@ type AdminUpdateCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *CompanyFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -15060,7 +15060,7 @@ type AdminUpdateEmployeeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand         `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *EmployeeFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -15070,7 +15070,7 @@ type AdminRemoveSecretaryFromCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15085,7 +15085,7 @@ type AdminAssignSecretaryToCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15097,7 +15097,7 @@ type AdminUpdateTerminalParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15112,7 +15112,7 @@ type AdminListMarketplaceAdsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand    *Expand                    `form:"expand,omitempty" json:"expand,omitempty"`
 	Status    *AdStatus                  `form:"status,omitempty" json:"status,omitempty"`
 	CompanyId *string                    `form:"company_id,omitempty" json:"company_id,omitempty"`
@@ -15132,7 +15132,7 @@ type AdminGetMarketplaceAdParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15144,7 +15144,7 @@ type AdminUpdateMarketplaceAdParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15153,7 +15153,7 @@ type AdminListMarketplaceAdCampaignsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -15171,7 +15171,7 @@ type AdminListSecretariesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15180,7 +15180,7 @@ type AdminListUsersParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Search users by ID (exact match) or email (prefix match)
@@ -15195,7 +15195,7 @@ type AdminUpdateUserParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand     `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *UserFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -15205,7 +15205,7 @@ type AdminForceResetPasswordParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15217,7 +15217,7 @@ type AdminMoveUserParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15229,7 +15229,7 @@ type CreateAdParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15238,7 +15238,7 @@ type DeleteAdParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15247,7 +15247,7 @@ type GetAdParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15259,7 +15259,7 @@ type UpdateAdParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15268,7 +15268,7 @@ type AgentListCompaniesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Search companies by name (case-insensitive partial match)
@@ -15286,7 +15286,7 @@ type ListAmbiencesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -15301,7 +15301,7 @@ type GetAmbienceParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15313,7 +15313,7 @@ type CreateBlockedTimeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15322,7 +15322,7 @@ type DeleteBlockedTimeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand                      `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *BlockedTimeDeletionBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 	Date     string                       `form:"date" json:"date"`
@@ -15333,7 +15333,7 @@ type GetBlockedTimeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15345,7 +15345,7 @@ type UpdateBlockedTimeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand                    `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *BlockedTimeUpdateBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 	Date     string                     `form:"date" json:"date"`
@@ -15356,7 +15356,7 @@ type GetBusinessProfileParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Language of the call to action labels. Defaults to English.
@@ -15371,7 +15371,7 @@ type UpdateBusinessProfileParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Language of the call to action labels. Defaults to English.
@@ -15386,7 +15386,7 @@ type CreateCampaignParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15395,7 +15395,7 @@ type ListCardTypesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15407,7 +15407,7 @@ type CreateClaimParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15416,7 +15416,7 @@ type GetCompaniesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -15434,7 +15434,7 @@ type CreateCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15443,7 +15443,7 @@ type GetCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15455,7 +15455,7 @@ type UpdateCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *CompanyFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -15465,7 +15465,7 @@ type ListAllCompanyActivitiesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand         `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *ActivityFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -15478,7 +15478,7 @@ type ListAdCampaignsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand            `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *AdCampaignsFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -15494,7 +15494,7 @@ type ListAdsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand    `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *AdsFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -15513,7 +15513,7 @@ type GetAdPerformanceParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand             `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter AdPerformanceFilter `form:"filter" json:"filter"`
 }
@@ -15523,7 +15523,7 @@ type GetCustomersAggregateParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand  *Expand                              `form:"expand,omitempty" json:"expand,omitempty"`
 	GroupBy []GetCustomersAggregateParamsGroupBy `form:"group_by" json:"group_by"`
 	Filter  CustomersAggregateFilter             `form:"filter" json:"filter"`
@@ -15537,7 +15537,7 @@ type GetEventsAggregateParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand           *Expand                                     `form:"expand,omitempty" json:"expand,omitempty"`
 	GroupBy          []GetEventsAggregateParamsGroupBy           `form:"group_by" json:"group_by"`
 	AggregatedFields *[]GetEventsAggregateParamsAggregatedFields `form:"aggregated_fields,omitempty" json:"aggregated_fields,omitempty"`
@@ -15555,7 +15555,7 @@ type GetSMSMessagesAggregateParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand  *Expand                                `form:"expand,omitempty" json:"expand,omitempty"`
 	GroupBy []GetSMSMessagesAggregateParamsGroupBy `form:"group_by" json:"group_by"`
 	Filter  SMSMessagesAggregateFilter             `form:"filter" json:"filter"`
@@ -15572,7 +15572,7 @@ type ListAppsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand    `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *AppFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -15582,7 +15582,7 @@ type GetAppParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15591,7 +15591,7 @@ type ListBlockedTimesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Include blocked times starting on this date
@@ -15613,7 +15613,7 @@ type ListCampaignsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Pagination](https://api.noona.is/docs/working-with-the-apis/pagination)
@@ -15626,7 +15626,7 @@ type PreviewCampaignParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand     *Expand                 `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter     CampaignRecipientFilter `form:"filter" json:"filter"`
 	Message    *string                 `form:"message,omitempty" json:"message,omitempty"`
@@ -15638,7 +15638,7 @@ type ListClaimsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand       `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *ClaimsFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -15657,7 +15657,7 @@ type CloneCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15666,7 +15666,7 @@ type ListCreditWalletsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15675,7 +15675,7 @@ type ListCustomerGroupsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -15690,7 +15690,7 @@ type ListCustomersParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand         `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *CustomerFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -15715,7 +15715,7 @@ type ListEmailsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Pagination](https://api.noona.is/docs/working-with-the-apis/pagination)
@@ -15728,7 +15728,7 @@ type ListEmployeesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Search](https://api.noona.is/docs/working-with-the-apis/search)
@@ -15749,7 +15749,7 @@ type DeleteEmployeeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15758,7 +15758,7 @@ type GetEmployeeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15770,7 +15770,7 @@ type UpdateEmployeeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand         `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *EmployeeFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -15780,7 +15780,7 @@ type ListEventStatusesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -15795,7 +15795,7 @@ type ListEventTypeCategoriesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -15810,7 +15810,7 @@ type ListEventTypeCategoryGroupsForCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -15825,7 +15825,7 @@ type ListEventTypeGroupsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -15840,7 +15840,7 @@ type ListEventTypesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -15861,7 +15861,7 @@ type ListEventsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Use filter instead
@@ -15886,7 +15886,7 @@ type CheckinWithPaymentParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand     *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 	TerminalId *string `form:"terminal_id,omitempty" json:"terminal_id,omitempty"`
 	VoucherId  *string `form:"voucher_id,omitempty" json:"voucher_id,omitempty"`
@@ -15897,7 +15897,7 @@ type CountEventsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand            `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *EventsCountParams `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -15907,7 +15907,7 @@ type UploadCompanyFileParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15916,7 +15916,7 @@ type ListGoalInstancesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand     `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *GoalFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -15926,7 +15926,7 @@ type ListHolidaysParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand         *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter         HolidaysFilter `form:"filter" json:"filter"`
 	AcceptLanguage *string        `json:"Accept-Language,omitempty"`
@@ -15937,7 +15937,7 @@ type ListImportJobsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15946,7 +15946,7 @@ type ListIssuersParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *IssuersFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -15956,7 +15956,7 @@ type GetIssuerVATDefaultParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15968,7 +15968,7 @@ type UpdateIssuerVATDefaultParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -15980,7 +15980,7 @@ type ListMemosParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand     `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *MemoFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -15996,7 +15996,7 @@ type GetEventsMetricsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand              `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *EventsMetricsFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -16006,7 +16006,7 @@ type GetSalesMetricsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16018,7 +16018,7 @@ type DeleteNotificationsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16027,7 +16027,7 @@ type ListNotificationsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16042,7 +16042,7 @@ type ListNotificationSettingsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16051,7 +16051,7 @@ type ListOpeningHoursParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand            `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *OpeningHourFilter `form:"filter,omitempty" json:"filter,omitempty"`
 	Mode   *OpeningHoursMode  `form:"mode,omitempty" json:"mode,omitempty"`
@@ -16068,7 +16068,7 @@ type ListPaxStatusesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand          `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *PaxStatusFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -16078,7 +16078,7 @@ type ListPaymentMethodInstancesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand                       `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *PaymentMethodInstancesFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -16088,7 +16088,7 @@ type SeedCompanyPaymentMethodInstancesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16097,7 +16097,7 @@ type ListPaymentsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *PaymentFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -16116,7 +16116,7 @@ type ListPermissionGroupsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16125,7 +16125,7 @@ type ListProductGroupsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16140,7 +16140,7 @@ type ListGroupsAndProductsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16149,7 +16149,7 @@ type ListProductsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *ProductFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -16174,7 +16174,7 @@ type ListCustomPropertiesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16188,7 +16188,7 @@ type ListRemindersParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand         `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *ReminderFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -16316,7 +16316,7 @@ type ListResourceGroupsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16328,7 +16328,7 @@ type ListResourcesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Search](https://api.noona.is/docs/working-with-the-apis/search)
@@ -16347,7 +16347,7 @@ type ListRolesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16356,7 +16356,7 @@ type ListRuleSetTemplatesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16371,7 +16371,7 @@ type ListRuleSetsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *RuleSetFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -16387,7 +16387,7 @@ type ListSalesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16402,7 +16402,7 @@ type ListScheduledEventsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16418,7 +16418,7 @@ type SeedCompanyInitialDataParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16427,7 +16427,7 @@ type ListSettlementsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand           `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *SettlementFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -16443,7 +16443,7 @@ type ListSMSMessagesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Pagination](https://api.noona.is/docs/working-with-the-apis/pagination)
@@ -16456,7 +16456,7 @@ type ListSpacesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Search](https://api.noona.is/docs/working-with-the-apis/search)
@@ -16475,7 +16475,7 @@ type ListStaffGroupsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16490,7 +16490,7 @@ type CreateSubscriptionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16502,7 +16502,7 @@ type AcknowledgeTrialEndParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16511,7 +16511,7 @@ type GetSubscriptionBillingInfoParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16523,7 +16523,7 @@ type UpdateBillingInfoParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16535,7 +16535,7 @@ type CreateSubscriptionCheckoutParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16547,7 +16547,7 @@ type ListBillingInvoicesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand         `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *InvoicesFilter `form:"filter,omitempty" json:"filter,omitempty"`
 	Limit  *int32          `form:"limit,omitempty" json:"limit,omitempty"`
@@ -16558,7 +16558,7 @@ type CreatePaymentIntentParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand      *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 	Amount      *int64  `form:"amount,omitempty" json:"amount,omitempty"`
 	Currency    *string `form:"currency,omitempty" json:"currency,omitempty"`
@@ -16570,7 +16570,7 @@ type GetSubscriptionPricingParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16582,7 +16582,7 @@ type StartTrialParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16591,7 +16591,7 @@ type ListTerminalsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand          `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *TerminalsFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -16601,7 +16601,7 @@ type ListTimeSlotReservationsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand                    `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *TimeSlotReservationFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -16617,7 +16617,7 @@ type ListTimeSlotsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand       *Expand   `form:"expand,omitempty" json:"expand,omitempty"`
 	EmployeeId   *string   `form:"employee_id,omitempty" json:"employee_id,omitempty"`
 	ResourceId   *string   `form:"resource_id,omitempty" json:"resource_id,omitempty"`
@@ -16642,7 +16642,7 @@ type ListTransactionsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand             `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *TransactionsFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -16658,7 +16658,7 @@ type ListUserInvitesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16667,7 +16667,7 @@ type ListIssuerVATAssignmentsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand        *Expand                      `form:"expand,omitempty" json:"expand,omitempty"`
 	VatCategoryId *string                      `form:"vat_category_id,omitempty" json:"vat_category_id,omitempty"`
 	ItemType      *IssuerVATAssignmentItemType `form:"item_type,omitempty" json:"item_type,omitempty"`
@@ -16679,7 +16679,7 @@ type ListIssuerVATCategoriesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16688,7 +16688,7 @@ type ListVATsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16697,7 +16697,7 @@ type ListVoucherTemplatesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand                `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *VoucherTemplateFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -16713,7 +16713,7 @@ type ListVouchersParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *VoucherFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -16729,7 +16729,7 @@ type ListWaitlistEntriesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand         `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *WaitlistFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -16745,7 +16745,7 @@ type ListWebhookInvocationsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16760,7 +16760,7 @@ type ListWebhooksParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16775,7 +16775,7 @@ type ListWorkHoursParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand          `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *WorkHoursFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -16785,7 +16785,7 @@ type ListCompanyTypesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16797,7 +16797,7 @@ type GetCreditWalletParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16809,7 +16809,7 @@ type UpdateCreditWalletParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16818,7 +16818,7 @@ type ListCreditWalletLedgerParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16836,7 +16836,7 @@ type ListCuisinesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -16851,7 +16851,7 @@ type GetCuisineParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16863,7 +16863,7 @@ type CreateCustomerGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16872,7 +16872,7 @@ type DeleteCustomerGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16881,7 +16881,7 @@ type GetCustomerGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16893,7 +16893,7 @@ type UpdateCustomerGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16905,7 +16905,7 @@ type CreateCustomerParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16914,7 +16914,7 @@ type DeleteCustomerParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand                   `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *CustomerDeletionBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 }
@@ -16924,7 +16924,7 @@ type GetCustomerParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16936,7 +16936,7 @@ type UpdateCustomerParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16945,7 +16945,7 @@ type DeleteCustomerFileParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16954,7 +16954,7 @@ type GetCustomerFileParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16966,7 +16966,7 @@ type SendCustomerDataParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -16992,7 +16992,7 @@ type ListDietariesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -17007,7 +17007,7 @@ type GetDietaryParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17019,7 +17019,7 @@ type CreateEmployeeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17028,7 +17028,7 @@ type GetEnterpriseParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17040,7 +17040,7 @@ type UpdateEnterpriseParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand           `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *EnterpriseFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -17050,7 +17050,7 @@ type ListEnterpriseCompaniesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -17065,7 +17065,7 @@ type ListPaymentsLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *PaymentFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -17084,7 +17084,7 @@ type ListEnterpriseSettlementAccountsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17093,7 +17093,7 @@ type DeleteEnterpriseSettlementAccountParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17102,7 +17102,7 @@ type GetEnterpriseSettlementAccountParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17111,7 +17111,7 @@ type ListSettlementsLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand           `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *SettlementFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -17127,7 +17127,7 @@ type ListVoucherTemplatesLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand                `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *VoucherTemplateFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -17146,7 +17146,7 @@ type CreateVoucherTemplateLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17155,7 +17155,7 @@ type ListVouchersLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *VoucherFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -17171,7 +17171,7 @@ type GetVoucherLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17183,7 +17183,7 @@ type UpdateVoucherLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17192,7 +17192,7 @@ type ListEnterprisesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17204,7 +17204,7 @@ type CreateEventStatusParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17213,7 +17213,7 @@ type DeleteEventStatusParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17222,7 +17222,7 @@ type GetEventStatusParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17234,7 +17234,7 @@ type UpdateEventStatusParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17243,7 +17243,7 @@ type ListEventTypeCategoryGroupsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -17258,7 +17258,7 @@ type CreateEventTypeGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17267,7 +17267,7 @@ type DeleteEventTypeGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17276,7 +17276,7 @@ type GetEventTypeGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17288,7 +17288,7 @@ type UpdateEventTypeGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand               `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *EventTypeGroupFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -17301,7 +17301,7 @@ type CreateEventTypeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17310,7 +17310,7 @@ type DeleteEventTypeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17319,7 +17319,7 @@ type GetEventTypeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17331,7 +17331,7 @@ type UpdateEventTypeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand          `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *EventTypeFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -17344,7 +17344,7 @@ type CreateEventParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand                `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *EventCreationBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 }
@@ -17354,7 +17354,7 @@ type DeleteEventParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand                `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *EventDeletionBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 }
@@ -17364,7 +17364,7 @@ type GetEventParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17376,7 +17376,7 @@ type UpdateEventParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand              `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *EventUpdateBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 	Unset    *EventFields         `form:"unset,omitempty" json:"unset,omitempty"`
@@ -17387,7 +17387,7 @@ type CreateCheckoutForEventParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand           `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *CheckoutBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 }
@@ -17397,7 +17397,7 @@ type DeleteEventFileParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17406,7 +17406,7 @@ type GetEventFileParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17476,7 +17476,7 @@ type UploadImageParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17488,7 +17488,7 @@ type CreateImportJobParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17497,7 +17497,7 @@ type RevertImportJobParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17506,7 +17506,7 @@ type AdyenCompanyOnboardingStatusParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17518,7 +17518,7 @@ type AdyenCompanyOnboardingParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17527,7 +17527,7 @@ type AdyenUserOnboardingStatusParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17539,7 +17539,7 @@ type AdyenUserOnboardingParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17548,7 +17548,7 @@ type ListMozrestBookingChannelsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand               `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *MozrestQueryBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 }
@@ -17561,7 +17561,7 @@ type UpdateMozrestBookingChannelParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand               `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *MozrestQueryBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 }
@@ -17571,7 +17571,7 @@ type ListSaltpayCompaniesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17580,7 +17580,7 @@ type ListSaltpayStoresAtCompanyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17589,7 +17589,7 @@ type ListSaltpayStoresParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17598,7 +17598,7 @@ type ListSaltpayTerminalsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17610,7 +17610,7 @@ type UpdateSaltpayTerminalParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17619,7 +17619,7 @@ type DisconnectStraumurParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17631,7 +17631,7 @@ type ConnectStraumurParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17640,7 +17640,7 @@ type ListStraumurTerminalsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17652,7 +17652,7 @@ type UpdateStraumurTerminalParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17661,7 +17661,7 @@ type DisconnectVerifoneParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17673,7 +17673,7 @@ type ConnectVerifoneParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17682,7 +17682,7 @@ type ListVerifoneTerminalsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Optional Verifone merchant ID for filtering terminals
@@ -17697,7 +17697,7 @@ type UpdateVerifoneTerminalParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17709,7 +17709,7 @@ type CreateReportParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17721,7 +17721,7 @@ type CreateLineItemParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17730,7 +17730,7 @@ type DeleteLineItemParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17739,7 +17739,7 @@ type GetLineItemParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17751,7 +17751,7 @@ type UpdateLineItemParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand         `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *LineItemFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -17764,7 +17764,7 @@ type CreateMemoParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17773,7 +17773,7 @@ type DeleteMemoParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17782,7 +17782,7 @@ type GetMemoParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17794,7 +17794,7 @@ type UpdateMemoParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17806,7 +17806,7 @@ type DeleteNotificationParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17815,7 +17815,7 @@ type GetNotificationParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17824,7 +17824,7 @@ type ListOAuthApplicationsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17836,7 +17836,7 @@ type CreateOAuthApplicationParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17845,7 +17845,7 @@ type DeleteOAuthApplicationParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17854,7 +17854,7 @@ type GetOAuthApplicationParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17866,7 +17866,7 @@ type UpdateOAuthApplicationParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17875,7 +17875,7 @@ type ListOAuthApplicationEventsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -17891,7 +17891,7 @@ type GetOAuthApplicationMetricsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17900,7 +17900,7 @@ type ListOAuthApplicationPayoutsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -17915,7 +17915,7 @@ type ListOAuthApplicationUsersParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -17946,7 +17946,7 @@ type GetOAuthPublicKeyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17979,7 +17979,7 @@ type CreatePaymentMethodInstanceParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -17991,7 +17991,7 @@ type UpdatePaymentMethodInstanceParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18000,7 +18000,7 @@ type ListPaymentMethodsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18012,7 +18012,7 @@ type CreatePaymentParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18021,7 +18021,7 @@ type GetPaymentParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18033,7 +18033,7 @@ type UpdatePaymentParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18042,7 +18042,7 @@ type DownloadPaymentReceiptParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18054,7 +18054,7 @@ type SendPaymentReceiptParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18063,7 +18063,7 @@ type ListPricingParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18072,7 +18072,7 @@ type CalculatePricingParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Country code in Alpha-2.
@@ -18090,7 +18090,7 @@ type GetPricingByCountryCodeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Can optionally be passed to get single product only.
@@ -18105,7 +18105,7 @@ type ListProductGroupsLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
@@ -18123,7 +18123,7 @@ type CreateProductGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18132,7 +18132,7 @@ type ListGroupsAndProductsLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18144,7 +18144,7 @@ type UpdateProductGroupsOrderParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18153,7 +18153,7 @@ type DeleteProductGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18162,7 +18162,7 @@ type GetProductGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18174,7 +18174,7 @@ type UpdateProductGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18183,7 +18183,7 @@ type ListProductsLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *ProductFilter `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -18205,7 +18205,7 @@ type CreateProductParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18214,7 +18214,7 @@ type DeleteProductParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18223,7 +18223,7 @@ type GetProductParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18235,7 +18235,7 @@ type UpdateProductParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *ProductFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -18245,7 +18245,7 @@ type GetPromoCodeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Company id
@@ -18260,7 +18260,7 @@ type CreateCustomPropertyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18269,7 +18269,7 @@ type DeleteCustomPropertyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18281,7 +18281,7 @@ type UpdateCustomPropertyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18293,7 +18293,7 @@ type CreateReminderParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18302,7 +18302,7 @@ type DeleteReminderParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18311,7 +18311,7 @@ type GetReminderParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18323,7 +18323,7 @@ type UpdateReminderParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18335,7 +18335,7 @@ type CreateResourceGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18344,7 +18344,7 @@ type DeleteResourceGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18353,7 +18353,7 @@ type GetResourceGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18365,7 +18365,7 @@ type UpdateResourceGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18377,7 +18377,7 @@ type CreateResourceParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18386,7 +18386,7 @@ type DeleteResourceParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18395,7 +18395,7 @@ type GetResourceParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18407,7 +18407,7 @@ type UpdateResourceParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand         `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *ResourceFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -18420,7 +18420,7 @@ type DuplicateResourceParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18432,7 +18432,7 @@ type CreateRoleParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18441,7 +18441,7 @@ type DeleteRoleParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18450,7 +18450,7 @@ type GetRoleParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18462,7 +18462,7 @@ type UpdateRoleParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18474,7 +18474,7 @@ type CreateRuleSetTemplateParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18483,7 +18483,7 @@ type DeleteRuleSetTemplateParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18492,7 +18492,7 @@ type GetRuleSetTemplateParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18504,7 +18504,7 @@ type UpdateRuleSetTemplateParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18516,7 +18516,7 @@ type CreateRuleSetParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18525,7 +18525,7 @@ type DeleteRuleSetParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18534,7 +18534,7 @@ type GetRuleSetParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18546,7 +18546,7 @@ type UpdateRuleSetParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18558,7 +18558,7 @@ type CreateSaleParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18567,7 +18567,7 @@ type DeleteSaleParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18576,7 +18576,7 @@ type GetSaleParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18588,7 +18588,7 @@ type UpdateSaleParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand     `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *SaleFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -18598,7 +18598,7 @@ type RefundMarketplaceSaleParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18610,7 +18610,7 @@ type DeprecatedListSubtransactionsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18619,7 +18619,7 @@ type DeprecatedGetSubtransactionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18631,7 +18631,7 @@ type CreateScheduledEventParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18640,7 +18640,7 @@ type DeleteScheduledEventParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 
 	// Whether to notify customers about the cancellation of their bookings.
@@ -18652,7 +18652,7 @@ type GetScheduledEventParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18664,7 +18664,7 @@ type UpdateScheduledEventParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand                       `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *ScheduledEventUpdateBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 }
@@ -18677,7 +18677,7 @@ type CreateSMSMessageParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18689,7 +18689,7 @@ type CreateStaffGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18698,7 +18698,7 @@ type DeleteStaffGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18707,7 +18707,7 @@ type GetStaffGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18719,7 +18719,7 @@ type UpdateStaffGroupParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18728,7 +18728,7 @@ type StreamUpdatesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand             `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter GenericStreamFilter `form:"filter" json:"filter"`
 }
@@ -18738,7 +18738,7 @@ type StreamBlockedTimesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand            `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *BlockedTimeFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -18748,7 +18748,7 @@ type StreamEmployeesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18757,7 +18757,7 @@ type StreamEventTypeGroupsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18766,7 +18766,7 @@ type StreamEventTypesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18775,7 +18775,7 @@ type StreamEventsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand      `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *EventFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -18785,7 +18785,7 @@ type StreamSalesMetricsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18794,7 +18794,7 @@ type StreamNotificationsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18803,7 +18803,7 @@ type StreamProductGroupsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18812,7 +18812,7 @@ type StreamProductsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18821,7 +18821,7 @@ type StreamResourcesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18830,7 +18830,7 @@ type StreamTimeSlotReservationsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand                    `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *TimeSlotReservationFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -18840,7 +18840,7 @@ type DeleteSubscriptionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18849,7 +18849,7 @@ type GetSubscriptionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18861,7 +18861,7 @@ type CancelSubscriptionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18873,7 +18873,7 @@ type ReactivatePlanSubscriptionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18882,7 +18882,7 @@ type RemoveScheduledChangeParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18894,7 +18894,7 @@ type CreateSubtransactionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand                         `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *SubtransactionCreationBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 
@@ -18907,7 +18907,7 @@ type DeleteSubtransactionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18916,7 +18916,7 @@ type GetSubtransactionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18928,7 +18928,7 @@ type DeleteTerminalParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18937,7 +18937,7 @@ type GetTerminalParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18949,7 +18949,7 @@ type UpdateTerminalParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18958,7 +18958,7 @@ type GetTimeSlotReservationParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18970,7 +18970,7 @@ type CreateTransactionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand   *Expand                      `form:"expand,omitempty" json:"expand,omitempty"`
 	Behavior *TransactionCreationBehavior `form:"behavior,omitempty" json:"behavior,omitempty"`
 }
@@ -18980,7 +18980,7 @@ type DeleteTransactionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -18989,7 +18989,7 @@ type GetTransactionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19001,7 +19001,7 @@ type UpdateTransactionParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19010,7 +19010,7 @@ type ListLineItemsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19019,7 +19019,7 @@ type ListSubtransactionsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19028,7 +19028,7 @@ type GetUserParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19040,7 +19040,7 @@ type UpdateCurrentUserParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand     `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *UserFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -19081,7 +19081,7 @@ type CreateUserPushTokenParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19090,7 +19090,7 @@ type DeleteUserPushTokenParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19099,7 +19099,7 @@ type ListUserSettlementAccountsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19108,7 +19108,7 @@ type ListUserTerminalsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19117,7 +19117,7 @@ type DeleteUserTerminalParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19126,7 +19126,7 @@ type GetUserTerminalParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19135,7 +19135,7 @@ type CancelVerificationRequestParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19156,7 +19156,7 @@ type CreateVerificationRequestParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19174,7 +19174,7 @@ type CreateUserInviteParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19186,7 +19186,7 @@ type DeleteUserInviteParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19195,7 +19195,7 @@ type GetCountryInfoParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19207,7 +19207,7 @@ type CreateIssuerVATAssignmentParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19219,7 +19219,7 @@ type MoveIssuerVATAssignmentsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19231,7 +19231,7 @@ type UpdateIssuerVATAssignmentParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19243,7 +19243,7 @@ type CreateIssuerVATCategoryParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19255,7 +19255,7 @@ type UpdateIssuerVATCategoryParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19264,7 +19264,7 @@ type ListVerificationRequestsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand                     `form:"expand,omitempty" json:"expand,omitempty"`
 	Filter *VerificationRequestsFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
@@ -19277,7 +19277,7 @@ type UpdateVerificationRequestParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19286,7 +19286,7 @@ type GetVerificationRequestFileParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19298,7 +19298,7 @@ type CreateVoucherTemplateParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19363,7 +19363,7 @@ type CreateWaitlistEntryParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19372,7 +19372,7 @@ type DeleteWaitlistEntryParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19381,7 +19381,7 @@ type GetWaitlistEntryParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19393,7 +19393,7 @@ type UpdateWaitlistEntryParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand              `form:"expand,omitempty" json:"expand,omitempty"`
 	Unset  *WaitlistEntryFields `form:"unset,omitempty" json:"unset,omitempty"`
 }
@@ -19403,7 +19403,7 @@ type GetWebhookInvocationParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19415,7 +19415,7 @@ type UpdateWebhookInvocationParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19427,7 +19427,7 @@ type CreateWebhookParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19436,7 +19436,7 @@ type ListWebhookEventsParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19445,7 +19445,7 @@ type DeleteWebhookParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19454,7 +19454,7 @@ type GetWebhookParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
@@ -19466,7 +19466,7 @@ type UpdateWebhookParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable_attributes)
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
