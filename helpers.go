@@ -10,8 +10,11 @@ const (
 	Blacklist CustomerGroupSystemType = CustomerGroupSystemTypeBlacklist
 
 	// Keep the established names when generated enum naming changes as schemas evolve.
-	VoucherTemplateUpdateTypeAmount  VoucherTemplateUpdateType = Amount
-	VoucherTemplateUpdateTypeService VoucherTemplateUpdateType = Service
+	VoucherTemplateUpdateTypeAmount    VoucherTemplateUpdateType  = Amount
+	VoucherTemplateUpdateTypeService   VoucherTemplateUpdateType  = Service
+	NotificationActionLinkTypeExternal NotificationActionLinkType = External
+	NotificationActionLinkTypeHash     NotificationActionLinkType = Hash
+	NotificationActionLinkTypeRoute    NotificationActionLinkType = Route
 )
 
 func (p CompanyPOSSettingsCheckoutFirstTab) Ptr() *CompanyPOSSettingsCheckoutFirstTab {

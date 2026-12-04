@@ -1005,6 +1005,21 @@ const (
 	IssuerTypeEmployee IssuerType = "employee"
 )
 
+// Defines values for IssuerCzechEETExemptionReason.
+const (
+	EetOff                  IssuerCzechEETExemptionReason = "eet_off"
+	OtherStatutoryExclusion IssuerCzechEETExemptionReason = "other_statutory_exclusion"
+	QualifyingDisability    IssuerCzechEETExemptionReason = "qualifying_disability"
+)
+
+// Defines values for IssuerCzechEETMode.
+const (
+	IssuerCzechEETModeConnected     IssuerCzechEETMode = "connected"
+	IssuerCzechEETModeExempt        IssuerCzechEETMode = "exempt"
+	IssuerCzechEETModeExternal      IssuerCzechEETMode = "external"
+	IssuerCzechEETModeNotConfigured IssuerCzechEETMode = "not_configured"
+)
+
 // Defines values for IssuerVATAssignmentItemType.
 const (
 	IssuerVATAssignmentItemTypeEventType IssuerVATAssignmentItemType = "event_type"
@@ -1094,9 +1109,9 @@ const (
 
 // Defines values for NotificationActionLinkType.
 const (
-	NotificationActionLinkTypeExternal NotificationActionLinkType = "external"
-	NotificationActionLinkTypeHash     NotificationActionLinkType = "hash"
-	NotificationActionLinkTypeRoute    NotificationActionLinkType = "route"
+	External NotificationActionLinkType = "external"
+	Hash     NotificationActionLinkType = "hash"
+	Route    NotificationActionLinkType = "route"
 )
 
 // Defines values for NotificationAdEventType.
@@ -8162,7 +8177,8 @@ type FiscalizationFault struct {
 
 // FiscalizationOnboarding defines model for FiscalizationOnboarding.
 type FiscalizationOnboarding struct {
-	Data *FiscalizationOnboardingData `json:"data,omitempty"`
+	Data           *FiscalizationOnboardingData `json:"data,omitempty"`
+	IssuerCzechEet *IssuerCzechEETSettings      `json:"issuer_czech_eet,omitempty"`
 }
 
 // FiscalizationOnboardingData defines model for FiscalizationOnboardingData.
@@ -8682,6 +8698,26 @@ type Issuer struct {
 
 // IssuerType defines model for Issuer.Type.
 type IssuerType string
+
+// IssuerCzechEETExemption defines model for IssuerCzechEETExemption.
+type IssuerCzechEETExemption struct {
+	Reason     IssuerCzechEETExemptionReason `json:"reason"`
+	ValidFrom  openapi_types.Date            `json:"valid_from"`
+	ValidUntil *openapi_types.Date           `json:"valid_until,omitempty"`
+}
+
+// IssuerCzechEETExemptionReason defines model for IssuerCzechEETExemptionReason.
+type IssuerCzechEETExemptionReason string
+
+// IssuerCzechEETMode defines model for IssuerCzechEETMode.
+type IssuerCzechEETMode string
+
+// IssuerCzechEETSettings defines model for IssuerCzechEETSettings.
+type IssuerCzechEETSettings struct {
+	Connection *FiscalizationOnboardingDataCzechEET `json:"connection,omitempty"`
+	Exemption  *IssuerCzechEETExemption             `json:"exemption,omitempty"`
+	Mode       IssuerCzechEETMode                   `json:"mode"`
+}
 
 // IssuerVATAssignment defines model for IssuerVATAssignment.
 type IssuerVATAssignment struct {
@@ -13033,19 +13069,25 @@ type SubscriptionPricingItemAddon struct {
 
 // Subtransaction defines model for Subtransaction.
 type Subtransaction struct {
-	Amount                  *float64                    `json:"amount,omitempty"`
-	CreatedAt               *time.Time                  `json:"created_at,omitempty"`
-	Currency                *string                     `json:"currency,omitempty"`
-	Data                    *SubtransactionData         `json:"data,omitempty"`
-	FailureState            *SubtransactionFailureState `json:"failure_state,omitempty"`
-	Id                      *string                     `json:"id,omitempty"`
-	Note                    *string                     `json:"note,omitempty"`
-	Origin                  *SubtransactionOrigin       `json:"origin,omitempty"`
-	PaymentMethodId         *string                     `json:"payment_method_id,omitempty"`
-	PaymentMethodInstanceId *string                     `json:"payment_method_instance_id,omitempty"`
-	State                   *SubtransactionState        `json:"state,omitempty"`
-	TransactionId           *string                     `json:"transaction_id,omitempty"`
-	UpdatedAt               *time.Time                  `json:"updated_at,omitempty"`
+	Amount    *float64   `json:"amount,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	Currency  *string    `json:"currency,omitempty"`
+
+	// Whether a bank transfer was made in person or at the merchant's premises.
+	CzechEetContactPayment *bool `json:"czech_eet_contact_payment,omitempty"`
+
+	// Whether EET applicability was determined when this payment was accepted.
+	CzechEetDecisionRecorded *bool                       `json:"czech_eet_decision_recorded,omitempty"`
+	Data                     *SubtransactionData         `json:"data,omitempty"`
+	FailureState             *SubtransactionFailureState `json:"failure_state,omitempty"`
+	Id                       *string                     `json:"id,omitempty"`
+	Note                     *string                     `json:"note,omitempty"`
+	Origin                   *SubtransactionOrigin       `json:"origin,omitempty"`
+	PaymentMethodId          *string                     `json:"payment_method_id,omitempty"`
+	PaymentMethodInstanceId  *string                     `json:"payment_method_instance_id,omitempty"`
+	State                    *SubtransactionState        `json:"state,omitempty"`
+	TransactionId            *string                     `json:"transaction_id,omitempty"`
+	UpdatedAt                *time.Time                  `json:"updated_at,omitempty"`
 }
 
 // SubtransactionFailureState defines model for Subtransaction.FailureState.
