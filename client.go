@@ -8699,6 +8699,13 @@ type Issuer struct {
 // IssuerType defines model for Issuer.Type.
 type IssuerType string
 
+// The issuer's EET certificate, used at every company they issue invoices at.
+type IssuerCzechEETCertificate struct {
+	CertificateNotAfter *time.Time `json:"certificate_not_after,omitempty"`
+	CertificateSerial   *string    `json:"certificate_serial,omitempty"`
+	Eic                 string     `json:"eic"`
+}
+
 // IssuerCzechEETExemption defines model for IssuerCzechEETExemption.
 type IssuerCzechEETExemption struct {
 	Reason     IssuerCzechEETExemptionReason `json:"reason"`
@@ -8714,9 +8721,11 @@ type IssuerCzechEETMode string
 
 // IssuerCzechEETSettings defines model for IssuerCzechEETSettings.
 type IssuerCzechEETSettings struct {
-	Connection *FiscalizationOnboardingDataCzechEET `json:"connection,omitempty"`
-	Exemption  *IssuerCzechEETExemption             `json:"exemption,omitempty"`
-	Mode       IssuerCzechEETMode                   `json:"mode"`
+	// The issuer's EET certificate, used at every company they issue invoices at.
+	Certificate *IssuerCzechEETCertificate           `json:"certificate,omitempty"`
+	Connection  *FiscalizationOnboardingDataCzechEET `json:"connection,omitempty"`
+	Exemption   *IssuerCzechEETExemption             `json:"exemption,omitempty"`
+	Mode        IssuerCzechEETMode                   `json:"mode"`
 }
 
 // IssuerVATAssignment defines model for IssuerVATAssignment.
