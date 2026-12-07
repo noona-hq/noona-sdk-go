@@ -420,6 +420,11 @@ const (
 	BookingSourceGroupPartners    BookingSourceGroup = "partners"
 )
 
+// Defines values for CallToActionErrorCode.
+const (
+	DuplicateCallToAction CallToActionErrorCode = "duplicate_call_to_action"
+)
+
 // Defines values for CallToActionIcon.
 const (
 	CallToActionIconApp          CallToActionIcon = "app"
@@ -4541,6 +4546,20 @@ type CalendarSlotFilter struct {
 	// Filter by space IDs
 	Spaces *[]string `json:"spaces,omitempty"`
 }
+
+// CallToActionError defines model for CallToActionError.
+type CallToActionError struct {
+	Code CallToActionErrorCode `json:"code"`
+
+	// English error message for logging/debugging
+	Message string `json:"message"`
+
+	// A human readable error message that is translated according to the request language
+	UserMessage *string `json:"user_message,omitempty"`
+}
+
+// CallToActionErrorCode defines model for CallToActionErrorCode.
+type CallToActionErrorCode string
 
 // One of the icons the apps ship with. The type's default icon is used when an action has none.
 type CallToActionIcon string
@@ -69887,7 +69906,10 @@ type UpdateBusinessProfileResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *BusinessProfile
-	JSON403      *struct {
+	JSON400      *struct {
+		union json.RawMessage
+	}
+	JSON403 *struct {
 		union json.RawMessage
 	}
 }
@@ -86221,6 +86243,15 @@ func ParseUpdateBusinessProfileResponse(rsp *http.Response) (*UpdateBusinessProf
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			union json.RawMessage
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest struct {
