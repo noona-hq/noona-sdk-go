@@ -657,6 +657,47 @@ const (
 	CustomerGroupSystemTypeBlacklist CustomerGroupSystemType = "blacklist"
 )
 
+// Defines values for CzechEETConnectErrorCode.
+const (
+	CertificateEicMismatch       CzechEETConnectErrorCode = "certificate_eic_mismatch"
+	CertificateExpired           CzechEETConnectErrorCode = "certificate_expired"
+	CertificatePasswordIncorrect CzechEETConnectErrorCode = "certificate_password_incorrect"
+	CertificatePasswordRequired  CzechEETConnectErrorCode = "certificate_password_required"
+	CertificateRequired          CzechEETConnectErrorCode = "certificate_required"
+	CertificateUnreadable        CzechEETConnectErrorCode = "certificate_unreadable"
+	ConnectionRequired           CzechEETConnectErrorCode = "connection_required"
+	ConnectionTestFailed         CzechEETConnectErrorCode = "connection_test_failed"
+	CountryNotSupported          CzechEETConnectErrorCode = "country_not_supported"
+	DelegatingEicInvalid         CzechEETConnectErrorCode = "delegating_eic_invalid"
+	DelegatingEicSameAsEic       CzechEETConnectErrorCode = "delegating_eic_same_as_eic"
+	DelegationNotAllowed         CzechEETConnectErrorCode = "delegation_not_allowed"
+	EetOffPeriodInvalid          CzechEETConnectErrorCode = "eet_off_period_invalid"
+	EicInvalid                   CzechEETConnectErrorCode = "eic_invalid"
+	ExemptionPeriodInvalid       CzechEETConnectErrorCode = "exemption_period_invalid"
+	ExemptionReasonInvalid       CzechEETConnectErrorCode = "exemption_reason_invalid"
+	ExemptionRequired            CzechEETConnectErrorCode = "exemption_required"
+	ModeInvalid                  CzechEETConnectErrorCode = "mode_invalid"
+	NotAvailable                 CzechEETConnectErrorCode = "not_available"
+	OtherProviderConnected       CzechEETConnectErrorCode = "other_provider_connected"
+	RegisterIdInvalid            CzechEETConnectErrorCode = "register_id_invalid"
+	SettingsChanged              CzechEETConnectErrorCode = "settings_changed"
+	SettingsNotAccepted          CzechEETConnectErrorCode = "settings_not_accepted"
+	UnitIdInvalid                CzechEETConnectErrorCode = "unit_id_invalid"
+)
+
+// Defines values for CzechEETConnectErrorField.
+const (
+	Certificate         CzechEETConnectErrorField = "certificate"
+	CertificatePassword CzechEETConnectErrorField = "certificate_password"
+	Connection          CzechEETConnectErrorField = "connection"
+	DelegatingEic       CzechEETConnectErrorField = "delegating_eic"
+	Eic                 CzechEETConnectErrorField = "eic"
+	Exemption           CzechEETConnectErrorField = "exemption"
+	Mode                CzechEETConnectErrorField = "mode"
+	RegisterId          CzechEETConnectErrorField = "register_id"
+	UnitId              CzechEETConnectErrorField = "unit_id"
+)
+
 // Defines values for CzechEETNotApplicableReason.
 const (
 	IssuerExempt         CzechEETNotApplicableReason = "issuer_exempt"
@@ -5553,6 +5594,22 @@ type CustomersAggregateFilter struct {
 	// From/to or time_bucket are required
 	To *time.Time `json:"to,omitempty"`
 }
+
+// CzechEETConnectError defines model for CzechEETConnectError.
+type CzechEETConnectError struct {
+	// Why connecting EET failed.
+	Code *CzechEETConnectErrorCode `json:"code,omitempty"`
+
+	// The request field the error is about.
+	Field   *CzechEETConnectErrorField `json:"field,omitempty"`
+	Message string                     `json:"message"`
+}
+
+// Why connecting EET failed.
+type CzechEETConnectErrorCode string
+
+// The request field the error is about.
+type CzechEETConnectErrorField string
 
 // Confirmation of a sale registered in the Czech electronic registration of sales (CzechEET)
 type CzechEETHeader struct {
@@ -69982,6 +70039,7 @@ type UpsertCompanyFiscalizationDataResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *FiscalizationOnboarding
+	JSON400      *CzechEETConnectError
 }
 
 // Status returns HTTPResponse.Status
@@ -70245,6 +70303,7 @@ type UpsertUserFiscalizationDataResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *FiscalizationOnboarding
+	JSON400      *CzechEETConnectError
 }
 
 // Status returns HTTPResponse.Status
@@ -86021,6 +86080,13 @@ func ParseUpsertCompanyFiscalizationDataResponse(rsp *http.Response) (*UpsertCom
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CzechEETConnectError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	}
 
 	return response, nil
@@ -86316,6 +86382,13 @@ func ParseUpsertUserFiscalizationDataResponse(rsp *http.Response) (*UpsertUserFi
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CzechEETConnectError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	}
 
