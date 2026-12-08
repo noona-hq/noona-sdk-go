@@ -657,6 +657,15 @@ const (
 	CustomerGroupSystemTypeBlacklist CustomerGroupSystemType = "blacklist"
 )
 
+// Defines values for CzechEETNotApplicableReason.
+const (
+	IssuerExempt         CzechEETNotApplicableReason = "issuer_exempt"
+	IssuerExternal       CzechEETNotApplicableReason = "issuer_external"
+	NoReportablePayments CzechEETNotApplicableReason = "no_reportable_payments"
+	OriginalNotReported  CzechEETNotApplicableReason = "original_not_reported"
+	PaidBeforeConnection CzechEETNotApplicableReason = "paid_before_connection"
+)
+
 // Defines values for DunningStatus.
 const (
 	DunningStatusFailure        DunningStatus = "failure"
@@ -5557,6 +5566,9 @@ type CzechEETHeader struct {
 	Test     *bool              `json:"test,omitempty"`
 	Warnings *[]CzechEETWarning `json:"warnings,omitempty"`
 }
+
+// Why a sale is not registered in EET.
+type CzechEETNotApplicableReason string
 
 // CzechEETWarning defines model for CzechEETWarning.
 type CzechEETWarning struct {
@@ -12920,7 +12932,10 @@ type Transaction struct {
 
 	// Confirmation of a sale registered in the Czech electronic registration of sales (CzechEET)
 	CzechEetHeader *CzechEETHeader `json:"czech_eet_header,omitempty"`
-	DraftedAt      *time.Time      `json:"drafted_at,omitempty"`
+
+	// Why a sale is not registered in EET.
+	CzechEetNotApplicableReason *CzechEETNotApplicableReason `json:"czech_eet_not_applicable_reason,omitempty"`
+	DraftedAt                   *time.Time                   `json:"drafted_at,omitempty"`
 
 	// Total amount due
 	DueAmount     *float64              `json:"due_amount,omitempty"`
