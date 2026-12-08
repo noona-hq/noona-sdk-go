@@ -7691,7 +7691,7 @@ type FiscalizationOnboardingData struct {
 
 // FiscalizationOnboardingDataCzechEET defines model for FiscalizationOnboardingDataCzechEET.
 type FiscalizationOnboardingDataCzechEET struct {
-	// Cash register certificate as a base64 encoded PKCS#12 (.p12) file
+	// Cash register certificate as a base64 encoded PKCS#12 (.p12) file. Leave it and the password out to keep the certificate already uploaded for the same EIČ.
 	Certificate         *[]byte    `json:"certificate,omitempty"`
 	CertificateNotAfter *time.Time `json:"certificate_not_after,omitempty"`
 	CertificatePassword *string    `json:"certificate_password,omitempty"`
