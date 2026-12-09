@@ -9706,6 +9706,9 @@ type Payment struct {
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	MarketplaceUser *ExpandableMarketplaceUser `json:"marketplace_user,omitempty"`
 
+	// Masked card number used for the payment, when known.
+	MaskedPan *string `json:"masked_pan,omitempty"`
+
 	// The provider that processed the payment. The `teya` value is the retired
 	// legacy Teya provider and only appears on historical payments.
 	Provider *PaymentProvider `json:"provider,omitempty"`
