@@ -14038,7 +14038,8 @@ type WaitlistEntry struct {
 	CreatedAt *time.Time         `json:"created_at,omitempty"`
 
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	Customer *ExpandableCustomer `json:"customer,omitempty"`
+	Customer  *ExpandableCustomer `json:"customer,omitempty"`
+	DeletedAt *time.Time          `json:"deleted_at,omitempty"`
 
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee    `json:"employee,omitempty"`
@@ -14065,7 +14066,8 @@ type WaitlistEntryCreate struct {
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	Customer ExpandableCustomer `json:"customer"`
+	Customer  ExpandableCustomer `json:"customer"`
+	DeletedAt *time.Time         `json:"deleted_at,omitempty"`
 
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee   `json:"employee,omitempty"`
@@ -14119,7 +14121,8 @@ type WaitlistEntryResponse struct {
 	CreatedAt time.Time         `json:"created_at"`
 
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	Customer ExpandableCustomer `json:"customer"`
+	Customer  ExpandableCustomer `json:"customer"`
+	DeletedAt *time.Time         `json:"deleted_at,omitempty"`
 
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee   `json:"employee,omitempty"`
@@ -14168,7 +14171,8 @@ type WaitlistEntryUpdate struct {
 	CreatedAt     *time.Time               `json:"created_at,omitempty"`
 
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	Customer *ExpandableCustomer `json:"customer,omitempty"`
+	Customer  *ExpandableCustomer `json:"customer,omitempty"`
+	DeletedAt *time.Time          `json:"deleted_at,omitempty"`
 
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Employee   *ExpandableEmployee    `json:"employee,omitempty"`
@@ -14213,6 +14217,9 @@ type WaitlistFilter struct {
 
 	// Filter by employee IDs
 	Employees *[]string `json:"employees,omitempty"`
+
+	// Whether to include deleted waitlist entries in the response.
+	IncludeDeleted *bool `json:"include_deleted,omitempty"`
 
 	// Filter by maximum duration in minutes
 	MaxDuration *int32 `json:"max_duration,omitempty"`
