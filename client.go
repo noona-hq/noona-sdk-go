@@ -8243,7 +8243,8 @@ type InvopopStamp struct {
 // Issuer defines model for Issuer.
 type Issuer struct {
 	// Business Identification Number
-	Bin *string `json:"bin,omitempty"`
+	Bin          *string             `json:"bin,omitempty"`
+	CzechEetMode *IssuerCzechEETMode `json:"czech_eet_mode,omitempty"`
 
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	DefaultVat *ExpandableVAT `json:"default_vat,omitempty"`
