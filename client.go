@@ -8269,7 +8269,7 @@ type Issuer struct {
 // IssuerType defines model for Issuer.Type.
 type IssuerType string
 
-// The issuer's EET certificate, used at every company they issue invoices at.
+// The issuer's EET certificate. A staff member's certificate is used at every company they issue invoices at.
 type IssuerCzechEETCertificate struct {
 	CertificateNotAfter *time.Time `json:"certificate_not_after,omitempty"`
 	CertificateSerial   *string    `json:"certificate_serial,omitempty"`
@@ -8291,7 +8291,7 @@ type IssuerCzechEETMode string
 
 // IssuerCzechEETSettings defines model for IssuerCzechEETSettings.
 type IssuerCzechEETSettings struct {
-	// The issuer's EET certificate, used at every company they issue invoices at.
+	// The issuer's EET certificate. A staff member's certificate is used at every company they issue invoices at.
 	Certificate *IssuerCzechEETCertificate           `json:"certificate,omitempty"`
 	Connection  *FiscalizationOnboardingDataCzechEET `json:"connection,omitempty"`
 	Exemption   *IssuerCzechEETExemption             `json:"exemption,omitempty"`
@@ -21282,19 +21282,6 @@ func (t *FiscalizationOnboardingData) FromFiscalizationOnboardingDataInvopop(v F
 	return err
 }
 
-func (t FiscalizationOnboardingData) AsFiscalizationOnboardingDataCzechEET() (FiscalizationOnboardingDataCzechEET, error) {
-	var body FiscalizationOnboardingDataCzechEET
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-func (t *FiscalizationOnboardingData) FromFiscalizationOnboardingDataCzechEET(v FiscalizationOnboardingDataCzechEET) error {
-	v.Provider = "CzechEET"
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
 func (t FiscalizationOnboardingData) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"provider"`
@@ -21309,8 +21296,6 @@ func (t FiscalizationOnboardingData) ValueByDiscriminator() (interface{}, error)
 		return nil, err
 	}
 	switch discriminator {
-	case "CzechEET":
-		return t.AsFiscalizationOnboardingDataCzechEET()
 	case "Invopop":
 		return t.AsFiscalizationOnboardingDataInvopop()
 	case "SaltPay":
