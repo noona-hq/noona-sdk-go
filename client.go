@@ -16300,6 +16300,9 @@ type CreateCustomerSatisfactionAnswerParams struct {
 
 	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
+
+	// Reuse a key for retries; a repeated key returns the answer already saved. Keys are scoped to the caller and company.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CreateCustomerGroupJSONBody defines parameters for CreateCustomerGroup.
@@ -43760,6 +43763,17 @@ func NewCreateCustomerSatisfactionAnswerRequestWithBody(server string, params *C
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params.IdempotencyKey != nil {
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam0)
+	}
 
 	return req, nil
 }
