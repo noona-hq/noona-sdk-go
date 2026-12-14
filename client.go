@@ -673,6 +673,7 @@ const (
 	DelegationNotAllowed         CzechEETConnectErrorCode = "delegation_not_allowed"
 	EetOffPeriodInvalid          CzechEETConnectErrorCode = "eet_off_period_invalid"
 	EicInvalid                   CzechEETConnectErrorCode = "eic_invalid"
+	ExemptionNoteTooLong         CzechEETConnectErrorCode = "exemption_note_too_long"
 	ExemptionPeriodInvalid       CzechEETConnectErrorCode = "exemption_period_invalid"
 	ExemptionReasonInvalid       CzechEETConnectErrorCode = "exemption_reason_invalid"
 	ExemptionRequired            CzechEETConnectErrorCode = "exemption_required"
@@ -1039,6 +1040,7 @@ const (
 const (
 	EetOff                  IssuerCzechEETExemptionReason = "eet_off"
 	OtherStatutoryExclusion IssuerCzechEETExemptionReason = "other_statutory_exclusion"
+	PublicBody              IssuerCzechEETExemptionReason = "public_body"
 	QualifyingDisability    IssuerCzechEETExemptionReason = "qualifying_disability"
 )
 
@@ -8278,12 +8280,16 @@ type IssuerCzechEETCertificate struct {
 
 // IssuerCzechEETExemption defines model for IssuerCzechEETExemption.
 type IssuerCzechEETExemption struct {
+	// Why the exemption applies, in the merchant's own words.
+	Note *string `json:"note,omitempty"`
+
+	// Why EET does not apply. `public_body` is for a state body, region, municipality, contributory organisation, public university or public school legal entity, and is only accepted for a company.
 	Reason     IssuerCzechEETExemptionReason `json:"reason"`
 	ValidFrom  openapi_types.Date            `json:"valid_from"`
 	ValidUntil *openapi_types.Date           `json:"valid_until,omitempty"`
 }
 
-// IssuerCzechEETExemptionReason defines model for IssuerCzechEETExemptionReason.
+// Why EET does not apply. `public_body` is for a state body, region, municipality, contributory organisation, public university or public school legal entity, and is only accepted for a company.
 type IssuerCzechEETExemptionReason string
 
 // IssuerCzechEETMode defines model for IssuerCzechEETMode.
