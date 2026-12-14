@@ -22,11 +22,12 @@ import (
 )
 
 const (
-	AgentTokenAuthScopes   = "AgentTokenAuth.Scopes"
-	BearerTokenAuthScopes  = "BearerTokenAuth.Scopes"
-	DeviceTokenAuthScopes  = "DeviceTokenAuth.Scopes"
-	ReceiptTokenAuthScopes = "ReceiptTokenAuth.Scopes"
-	OAuth_2_0Scopes        = "oAuth_2_0.Scopes"
+	AgentTokenAuthScopes     = "AgentTokenAuth.Scopes"
+	AssistantTokenAuthScopes = "AssistantTokenAuth.Scopes"
+	BearerTokenAuthScopes    = "BearerTokenAuth.Scopes"
+	DeviceTokenAuthScopes    = "DeviceTokenAuth.Scopes"
+	ReceiptTokenAuthScopes   = "ReceiptTokenAuth.Scopes"
+	OAuth_2_0Scopes          = "oAuth_2_0.Scopes"
 )
 
 // Defines values for AITranslationEntityType.
