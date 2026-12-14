@@ -657,6 +657,12 @@ const (
 	CustomerGroupSystemTypeBlacklist CustomerGroupSystemType = "blacklist"
 )
 
+// Defines values for CustomerSatisfactionAnswerSource.
+const (
+	Assistant          CustomerSatisfactionAnswerSource = "assistant"
+	SurveyNotification CustomerSatisfactionAnswerSource = "survey_notification"
+)
+
 // Defines values for CzechEETConnectErrorCode.
 const (
 	CertificateEicMismatch       CzechEETConnectErrorCode = "certificate_eic_mismatch"
@@ -3350,6 +3356,20 @@ type Applications []Application
 // Apps defines model for Apps.
 type Apps []App
 
+// AssistantToken defines model for AssistantToken.
+type AssistantToken struct {
+	// When the token stops being accepted.
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// Token to send as `Authorization: Bearer <token>`.
+	Token string `json:"token"`
+}
+
+// AssistantTokenCreate defines model for AssistantTokenCreate.
+type AssistantTokenCreate struct {
+	CompanyId string `json:"company_id"`
+}
+
 // Attachment defines model for Attachment.
 type Attachment struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
@@ -5549,6 +5569,104 @@ type CustomerGroupSystemType string
 
 // CustomerGroups defines model for CustomerGroups.
 type CustomerGroups []CustomerGroup
+
+// CustomerSatisfactionAnswer defines model for CustomerSatisfactionAnswer.
+type CustomerSatisfactionAnswer struct {
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
+	Company   *ExpandableCompany `json:"company,omitempty"`
+	CreatedAt *time.Time         `json:"created_at,omitempty"`
+
+	// What the user wrote about what could be better.
+	Feedback *string `json:"feedback,omitempty"`
+	Id       *string `json:"id,omitempty"`
+
+	// How happy the user is with Noona HQ, from 1 (unhappy) to 5 (very happy).
+	Score *int32 `json:"score,omitempty"`
+
+	// Where the answer was given.
+	//
+	// * `survey_notification` - the survey notification in HQ.
+	// * `assistant` - a chat with the assistant.
+	Source *CustomerSatisfactionAnswerSource `json:"source,omitempty"`
+
+	// ID of the user who answered.
+	User *string `json:"user,omitempty"`
+}
+
+// CustomerSatisfactionAnswerCreate defines model for CustomerSatisfactionAnswerCreate.
+type CustomerSatisfactionAnswerCreate struct {
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
+	Company   ExpandableCompany `json:"company"`
+	CreatedAt *time.Time        `json:"created_at,omitempty"`
+
+	// What the user wrote about what could be better.
+	Feedback *string `json:"feedback,omitempty"`
+	Id       *string `json:"id,omitempty"`
+	Score    int32   `json:"score"`
+
+	// Where the answer was given.
+	//
+	// * `survey_notification` - the survey notification in HQ.
+	// * `assistant` - a chat with the assistant.
+	Source CustomerSatisfactionAnswerSource `json:"source"`
+
+	// ID of the user who answered.
+	User *string `json:"user,omitempty"`
+}
+
+// CustomerSatisfactionAnswerCreateOverrides defines model for CustomerSatisfactionAnswerCreateOverrides.
+type CustomerSatisfactionAnswerCreateOverrides struct {
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
+	Company ExpandableCompany `json:"company"`
+	Score   int32             `json:"score"`
+
+	// Where the answer was given.
+	//
+	// * `survey_notification` - the survey notification in HQ.
+	// * `assistant` - a chat with the assistant.
+	Source CustomerSatisfactionAnswerSource `json:"source"`
+}
+
+// CustomerSatisfactionAnswerResponse defines model for CustomerSatisfactionAnswerResponse.
+type CustomerSatisfactionAnswerResponse struct {
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
+	Company   ExpandableCompany `json:"company"`
+	CreatedAt time.Time         `json:"created_at"`
+
+	// What the user wrote about what could be better.
+	Feedback *string `json:"feedback,omitempty"`
+	Id       string  `json:"id"`
+	Score    int32   `json:"score"`
+
+	// Where the answer was given.
+	//
+	// * `survey_notification` - the survey notification in HQ.
+	// * `assistant` - a chat with the assistant.
+	Source CustomerSatisfactionAnswerSource `json:"source"`
+	User   string                           `json:"user"`
+}
+
+// CustomerSatisfactionAnswerResponseOverrides defines model for CustomerSatisfactionAnswerResponseOverrides.
+type CustomerSatisfactionAnswerResponseOverrides struct {
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
+	Company   ExpandableCompany `json:"company"`
+	CreatedAt time.Time         `json:"created_at"`
+	Id        string            `json:"id"`
+	Score     int32             `json:"score"`
+
+	// Where the answer was given.
+	//
+	// * `survey_notification` - the survey notification in HQ.
+	// * `assistant` - a chat with the assistant.
+	Source CustomerSatisfactionAnswerSource `json:"source"`
+	User   string                           `json:"user"`
+}
+
+// Where the answer was given.
+//
+// * `survey_notification` - the survey notification in HQ.
+// * `assistant` - a chat with the assistant.
+type CustomerSatisfactionAnswerSource string
 
 // CustomerTags defines model for CustomerTags.
 type CustomerTags struct {
@@ -14610,6 +14728,18 @@ type GetAmbienceParams struct {
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
+// CreateAssistantTokenJSONBody defines parameters for CreateAssistantToken.
+type CreateAssistantTokenJSONBody AssistantTokenCreate
+
+// CreateAssistantTokenParams defines parameters for CreateAssistantToken.
+type CreateAssistantTokenParams struct {
+	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
+	Select *Select `form:"select,omitempty" json:"select,omitempty"`
+
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
+	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
+}
+
 // CreateBlockedTimeJSONBody defines parameters for CreateBlockedTime.
 type CreateBlockedTimeJSONBody BlockedTimeCreate
 
@@ -16153,6 +16283,18 @@ type ListCuisinesParams struct {
 
 // GetCuisineParams defines parameters for GetCuisine.
 type GetCuisineParams struct {
+	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
+	Select *Select `form:"select,omitempty" json:"select,omitempty"`
+
+	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
+	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
+}
+
+// CreateCustomerSatisfactionAnswerJSONBody defines parameters for CreateCustomerSatisfactionAnswer.
+type CreateCustomerSatisfactionAnswerJSONBody CustomerSatisfactionAnswerCreate
+
+// CreateCustomerSatisfactionAnswerParams defines parameters for CreateCustomerSatisfactionAnswer.
+type CreateCustomerSatisfactionAnswerParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
@@ -18793,6 +18935,9 @@ type CreateAdJSONRequestBody CreateAdJSONBody
 // UpdateAdJSONRequestBody defines body for UpdateAd for application/json ContentType.
 type UpdateAdJSONRequestBody UpdateAdJSONBody
 
+// CreateAssistantTokenJSONRequestBody defines body for CreateAssistantToken for application/json ContentType.
+type CreateAssistantTokenJSONRequestBody CreateAssistantTokenJSONBody
+
 // CreateBlockedTimeJSONRequestBody defines body for CreateBlockedTime for application/json ContentType.
 type CreateBlockedTimeJSONRequestBody CreateBlockedTimeJSONBody
 
@@ -18867,6 +19012,9 @@ type UpdateCreditWalletJSONRequestBody UpdateCreditWalletJSONBody
 
 // PurchaseCreditWalletCreditsJSONRequestBody defines body for PurchaseCreditWalletCredits for application/json ContentType.
 type PurchaseCreditWalletCreditsJSONRequestBody PurchaseCreditWalletCreditsJSONBody
+
+// CreateCustomerSatisfactionAnswerJSONRequestBody defines body for CreateCustomerSatisfactionAnswer for application/json ContentType.
+type CreateCustomerSatisfactionAnswerJSONRequestBody CreateCustomerSatisfactionAnswerJSONBody
 
 // CreateCustomerGroupJSONRequestBody defines body for CreateCustomerGroup for application/json ContentType.
 type CreateCustomerGroupJSONRequestBody CreateCustomerGroupJSONBody
@@ -21994,6 +22142,11 @@ type ClientInterface interface {
 	// GetAmbience request
 	GetAmbience(ctx context.Context, ambienceId string, params *GetAmbienceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateAssistantToken request with any body
+	CreateAssistantTokenWithBody(ctx context.Context, params *CreateAssistantTokenParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateAssistantToken(ctx context.Context, params *CreateAssistantTokenParams, body CreateAssistantTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateBlockedTime request with any body
 	CreateBlockedTimeWithBody(ctx context.Context, params *CreateBlockedTimeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -22478,6 +22631,11 @@ type ClientInterface interface {
 
 	// GetCuisine request
 	GetCuisine(ctx context.Context, cuisineId string, params *GetCuisineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateCustomerSatisfactionAnswer request with any body
+	CreateCustomerSatisfactionAnswerWithBody(ctx context.Context, params *CreateCustomerSatisfactionAnswerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateCustomerSatisfactionAnswer(ctx context.Context, params *CreateCustomerSatisfactionAnswerParams, body CreateCustomerSatisfactionAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCustomerGroup request with any body
 	CreateCustomerGroupWithBody(ctx context.Context, params *CreateCustomerGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -23828,6 +23986,30 @@ func (c *Client) ListAmbiences(ctx context.Context, params *ListAmbiencesParams,
 
 func (c *Client) GetAmbience(ctx context.Context, ambienceId string, params *GetAmbienceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAmbienceRequest(c.Server, ambienceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateAssistantTokenWithBody(ctx context.Context, params *CreateAssistantTokenParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAssistantTokenRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateAssistantToken(ctx context.Context, params *CreateAssistantTokenParams, body CreateAssistantTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAssistantTokenRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -25868,6 +26050,30 @@ func (c *Client) ListCuisines(ctx context.Context, params *ListCuisinesParams, r
 
 func (c *Client) GetCuisine(ctx context.Context, cuisineId string, params *GetCuisineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCuisineRequest(c.Server, cuisineId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateCustomerSatisfactionAnswerWithBody(ctx context.Context, params *CreateCustomerSatisfactionAnswerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCustomerSatisfactionAnswerRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateCustomerSatisfactionAnswer(ctx context.Context, params *CreateCustomerSatisfactionAnswerParams, body CreateCustomerSatisfactionAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCustomerSatisfactionAnswerRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -31992,6 +32198,82 @@ func NewGetAmbienceRequest(server string, ambienceId string, params *GetAmbience
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewCreateAssistantTokenRequest calls the generic CreateAssistantToken builder with application/json body
+func NewCreateAssistantTokenRequest(server string, params *CreateAssistantTokenParams, body CreateAssistantTokenJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAssistantTokenRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateAssistantTokenRequestWithBody generates requests for CreateAssistantToken with any type of body
+func NewCreateAssistantTokenRequestWithBody(server string, params *CreateAssistantTokenParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/hq/assistant-tokens")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	queryValues := queryURL.Query()
+
+	if params.Select != nil {
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "select", runtime.ParamLocationQuery, *params.Select); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+	}
+
+	if params.Expand != nil {
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "expand", runtime.ParamLocationQuery, *params.Expand); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+	}
+
+	queryURL.RawQuery = queryValues.Encode()
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -43402,6 +43684,82 @@ func NewGetCuisineRequest(server string, cuisineId string, params *GetCuisinePar
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewCreateCustomerSatisfactionAnswerRequest calls the generic CreateCustomerSatisfactionAnswer builder with application/json body
+func NewCreateCustomerSatisfactionAnswerRequest(server string, params *CreateCustomerSatisfactionAnswerParams, body CreateCustomerSatisfactionAnswerJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateCustomerSatisfactionAnswerRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateCustomerSatisfactionAnswerRequestWithBody generates requests for CreateCustomerSatisfactionAnswer with any type of body
+func NewCreateCustomerSatisfactionAnswerRequestWithBody(server string, params *CreateCustomerSatisfactionAnswerParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/hq/customer-satisfaction-answers")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	queryValues := queryURL.Query()
+
+	if params.Select != nil {
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "select", runtime.ParamLocationQuery, *params.Select); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+	}
+
+	if params.Expand != nil {
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "expand", runtime.ParamLocationQuery, *params.Expand); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+	}
+
+	queryURL.RawQuery = queryValues.Encode()
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -63509,6 +63867,11 @@ type ClientWithResponsesInterface interface {
 	// GetAmbience request
 	GetAmbienceWithResponse(ctx context.Context, ambienceId string, params *GetAmbienceParams, reqEditors ...RequestEditorFn) (*GetAmbienceResponse, error)
 
+	// CreateAssistantToken request with any body
+	CreateAssistantTokenWithBodyWithResponse(ctx context.Context, params *CreateAssistantTokenParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAssistantTokenResponse, error)
+
+	CreateAssistantTokenWithResponse(ctx context.Context, params *CreateAssistantTokenParams, body CreateAssistantTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAssistantTokenResponse, error)
+
 	// CreateBlockedTime request with any body
 	CreateBlockedTimeWithBodyWithResponse(ctx context.Context, params *CreateBlockedTimeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBlockedTimeResponse, error)
 
@@ -63993,6 +64356,11 @@ type ClientWithResponsesInterface interface {
 
 	// GetCuisine request
 	GetCuisineWithResponse(ctx context.Context, cuisineId string, params *GetCuisineParams, reqEditors ...RequestEditorFn) (*GetCuisineResponse, error)
+
+	// CreateCustomerSatisfactionAnswer request with any body
+	CreateCustomerSatisfactionAnswerWithBodyWithResponse(ctx context.Context, params *CreateCustomerSatisfactionAnswerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerSatisfactionAnswerResponse, error)
+
+	CreateCustomerSatisfactionAnswerWithResponse(ctx context.Context, params *CreateCustomerSatisfactionAnswerParams, body CreateCustomerSatisfactionAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomerSatisfactionAnswerResponse, error)
 
 	// CreateCustomerGroup request with any body
 	CreateCustomerGroupWithBodyWithResponse(ctx context.Context, params *CreateCustomerGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerGroupResponse, error)
@@ -65456,6 +65824,28 @@ func (r GetAmbienceResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetAmbienceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateAssistantTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AssistantToken
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAssistantTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAssistantTokenResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -68674,6 +69064,28 @@ func (r GetCuisineResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetCuisineResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateCustomerSatisfactionAnswerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CustomerSatisfactionAnswerResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateCustomerSatisfactionAnswerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateCustomerSatisfactionAnswerResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -75182,6 +75594,23 @@ func (c *ClientWithResponses) GetAmbienceWithResponse(ctx context.Context, ambie
 	return ParseGetAmbienceResponse(rsp)
 }
 
+// CreateAssistantTokenWithBodyWithResponse request with arbitrary body returning *CreateAssistantTokenResponse
+func (c *ClientWithResponses) CreateAssistantTokenWithBodyWithResponse(ctx context.Context, params *CreateAssistantTokenParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAssistantTokenResponse, error) {
+	rsp, err := c.CreateAssistantTokenWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAssistantTokenResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateAssistantTokenWithResponse(ctx context.Context, params *CreateAssistantTokenParams, body CreateAssistantTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAssistantTokenResponse, error) {
+	rsp, err := c.CreateAssistantToken(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAssistantTokenResponse(rsp)
+}
+
 // CreateBlockedTimeWithBodyWithResponse request with arbitrary body returning *CreateBlockedTimeResponse
 func (c *ClientWithResponses) CreateBlockedTimeWithBodyWithResponse(ctx context.Context, params *CreateBlockedTimeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBlockedTimeResponse, error) {
 	rsp, err := c.CreateBlockedTimeWithBody(ctx, params, contentType, body, reqEditors...)
@@ -76685,6 +77114,23 @@ func (c *ClientWithResponses) GetCuisineWithResponse(ctx context.Context, cuisin
 		return nil, err
 	}
 	return ParseGetCuisineResponse(rsp)
+}
+
+// CreateCustomerSatisfactionAnswerWithBodyWithResponse request with arbitrary body returning *CreateCustomerSatisfactionAnswerResponse
+func (c *ClientWithResponses) CreateCustomerSatisfactionAnswerWithBodyWithResponse(ctx context.Context, params *CreateCustomerSatisfactionAnswerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerSatisfactionAnswerResponse, error) {
+	rsp, err := c.CreateCustomerSatisfactionAnswerWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCustomerSatisfactionAnswerResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateCustomerSatisfactionAnswerWithResponse(ctx context.Context, params *CreateCustomerSatisfactionAnswerParams, body CreateCustomerSatisfactionAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomerSatisfactionAnswerResponse, error) {
+	rsp, err := c.CreateCustomerSatisfactionAnswer(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCustomerSatisfactionAnswerResponse(rsp)
 }
 
 // CreateCustomerGroupWithBodyWithResponse request with arbitrary body returning *CreateCustomerGroupResponse
@@ -80628,6 +81074,32 @@ func ParseGetAmbienceResponse(rsp *http.Response) (*GetAmbienceResponse, error) 
 	return response, nil
 }
 
+// ParseCreateAssistantTokenResponse parses an HTTP response from a CreateAssistantTokenWithResponse call
+func ParseCreateAssistantTokenResponse(rsp *http.Response) (*CreateAssistantTokenResponse, error) {
+	bodyBytes, err := ioutil.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAssistantTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AssistantToken
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreateBlockedTimeResponse parses an HTTP response from a CreateBlockedTimeWithResponse call
 func ParseCreateBlockedTimeResponse(rsp *http.Response) (*CreateBlockedTimeResponse, error) {
 	bodyBytes, err := ioutil.ReadAll(rsp.Body)
@@ -84524,6 +84996,32 @@ func ParseGetCuisineResponse(rsp *http.Response) (*GetCuisineResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest CategoryResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateCustomerSatisfactionAnswerResponse parses an HTTP response from a CreateCustomerSatisfactionAnswerWithResponse call
+func ParseCreateCustomerSatisfactionAnswerResponse(rsp *http.Response) (*CreateCustomerSatisfactionAnswerResponse, error) {
+	bodyBytes, err := ioutil.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateCustomerSatisfactionAnswerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CustomerSatisfactionAnswerResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
