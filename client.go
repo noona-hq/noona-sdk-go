@@ -711,8 +711,10 @@ const (
 	IssuerExempt         CzechEETNotApplicableReason = "issuer_exempt"
 	IssuerExternal       CzechEETNotApplicableReason = "issuer_external"
 	NoReportablePayments CzechEETNotApplicableReason = "no_reportable_payments"
+	NotConnected         CzechEETNotApplicableReason = "not_connected"
 	OriginalNotReported  CzechEETNotApplicableReason = "original_not_reported"
 	PaidBeforeConnection CzechEETNotApplicableReason = "paid_before_connection"
+	PaidBeforeStart      CzechEETNotApplicableReason = "paid_before_start"
 )
 
 // Defines values for DunningStatus.
