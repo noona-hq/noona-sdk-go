@@ -8399,6 +8399,11 @@ type IssuerCzechEETCertificate struct {
 
 // IssuerCzechEETExemption defines model for IssuerCzechEETExemption.
 type IssuerCzechEETExemption struct {
+	DeclaredAt *time.Time `json:"declared_at,omitempty"`
+
+	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
+	DeclaredBy *ExpandableActor `json:"declared_by,omitempty"`
+
 	// Why the exemption applies, in the merchant's own words.
 	Note *string `json:"note,omitempty"`
 
