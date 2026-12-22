@@ -589,6 +589,7 @@ const (
 
 // Defines values for CreateCheckoutForEventErrorCode.
 const (
+	NoRetainedPrepayment       CreateCheckoutForEventErrorCode = "no_retained_prepayment"
 	TaxExemptionReasonRequired CreateCheckoutForEventErrorCode = "tax_exemption_reason_required"
 )
 
