@@ -941,10 +941,9 @@ const (
 
 // Defines values for FiscalizationProvider.
 const (
-	CzechEET      FiscalizationProvider = "CzechEET"
-	Invopop       FiscalizationProvider = "Invopop"
-	SaltPay       FiscalizationProvider = "SaltPay"
-	SpaceInvoices FiscalizationProvider = "SpaceInvoices"
+	CzechEET FiscalizationProvider = "CzechEET"
+	Invopop  FiscalizationProvider = "Invopop"
+	SaltPay  FiscalizationProvider = "SaltPay"
 )
 
 // Defines values for FiscalizeTransactionErrorCode.
@@ -16878,12 +16877,6 @@ type UpsertCompanyFiscalizationDataJSONBody FiscalizationOnboarding
 // RestartCompanyFiscalizationOnboardingJSONBody defines parameters for RestartCompanyFiscalizationOnboarding.
 type RestartCompanyFiscalizationOnboardingJSONBody FiscalizationOnboarding
 
-// GetFiscalizationReportParams defines parameters for GetFiscalizationReport.
-type GetFiscalizationReportParams struct {
-	From time.Time `form:"from" json:"from"`
-	To   time.Time `form:"to" json:"to"`
-}
-
 // UpdateCompanyFiscalizationStatusJSONBody defines parameters for UpdateCompanyFiscalizationStatus.
 type UpdateCompanyFiscalizationStatusJSONBody FiscalizationStatusUpdateRequest
 
@@ -22887,9 +22880,6 @@ type ClientInterface interface {
 	// MigratePortugalCompanyToATProvider request
 	MigratePortugalCompanyToATProvider(ctx context.Context, companyId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFiscalizationReport request
-	GetFiscalizationReport(ctx context.Context, companyId string, params *GetFiscalizationReportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// UpdateCompanyFiscalizationStatus request with any body
 	UpdateCompanyFiscalizationStatusWithBody(ctx context.Context, companyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -27139,18 +27129,6 @@ func (c *Client) RestartCompanyFiscalizationOnboarding(ctx context.Context, comp
 
 func (c *Client) MigratePortugalCompanyToATProvider(ctx context.Context, companyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMigratePortugalCompanyToATProviderRequest(c.Server, companyId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) GetFiscalizationReport(ctx context.Context, companyId string, params *GetFiscalizationReportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetFiscalizationReportRequest(c.Server, companyId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -48333,68 +48311,6 @@ func NewMigratePortugalCompanyToATProviderRequest(server string, companyId strin
 	return req, nil
 }
 
-// NewGetFiscalizationReportRequest generates requests for GetFiscalizationReport
-func NewGetFiscalizationReportRequest(server string, companyId string, params *GetFiscalizationReportParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "company_id", runtime.ParamLocationPath, companyId)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/hq/fiscalizations/companies/%s/report", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	queryValues := queryURL.Query()
-
-	if queryFrag, err := runtime.StyleParamWithLocation("form", true, "from", runtime.ParamLocationQuery, params.From); err != nil {
-		return nil, err
-	} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-		return nil, err
-	} else {
-		for k, v := range parsed {
-			for _, v2 := range v {
-				queryValues.Add(k, v2)
-			}
-		}
-	}
-
-	if queryFrag, err := runtime.StyleParamWithLocation("form", true, "to", runtime.ParamLocationQuery, params.To); err != nil {
-		return nil, err
-	} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-		return nil, err
-	} else {
-		for k, v := range parsed {
-			for _, v2 := range v {
-				queryValues.Add(k, v2)
-			}
-		}
-	}
-
-	queryURL.RawQuery = queryValues.Encode()
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewUpdateCompanyFiscalizationStatusRequest calls the generic UpdateCompanyFiscalizationStatus builder with application/json body
 func NewUpdateCompanyFiscalizationStatusRequest(server string, companyId string, body UpdateCompanyFiscalizationStatusJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -64623,9 +64539,6 @@ type ClientWithResponsesInterface interface {
 	// MigratePortugalCompanyToATProvider request
 	MigratePortugalCompanyToATProviderWithResponse(ctx context.Context, companyId string, reqEditors ...RequestEditorFn) (*MigratePortugalCompanyToATProviderResponse, error)
 
-	// GetFiscalizationReport request
-	GetFiscalizationReportWithResponse(ctx context.Context, companyId string, params *GetFiscalizationReportParams, reqEditors ...RequestEditorFn) (*GetFiscalizationReportResponse, error)
-
 	// UpdateCompanyFiscalizationStatus request with any body
 	UpdateCompanyFiscalizationStatusWithBodyWithResponse(ctx context.Context, companyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCompanyFiscalizationStatusResponse, error)
 
@@ -70530,27 +70443,6 @@ func (r MigratePortugalCompanyToATProviderResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r MigratePortugalCompanyToATProviderResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type GetFiscalizationReportResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r GetFiscalizationReportResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetFiscalizationReportResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -77920,15 +77812,6 @@ func (c *ClientWithResponses) MigratePortugalCompanyToATProviderWithResponse(ctx
 		return nil, err
 	}
 	return ParseMigratePortugalCompanyToATProviderResponse(rsp)
-}
-
-// GetFiscalizationReportWithResponse request returning *GetFiscalizationReportResponse
-func (c *ClientWithResponses) GetFiscalizationReportWithResponse(ctx context.Context, companyId string, params *GetFiscalizationReportParams, reqEditors ...RequestEditorFn) (*GetFiscalizationReportResponse, error) {
-	rsp, err := c.GetFiscalizationReport(ctx, companyId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetFiscalizationReportResponse(rsp)
 }
 
 // UpdateCompanyFiscalizationStatusWithBodyWithResponse request with arbitrary body returning *UpdateCompanyFiscalizationStatusResponse
@@ -86659,22 +86542,6 @@ func ParseMigratePortugalCompanyToATProviderResponse(rsp *http.Response) (*Migra
 		}
 		response.JSON200 = &dest
 
-	}
-
-	return response, nil
-}
-
-// ParseGetFiscalizationReportResponse parses an HTTP response from a GetFiscalizationReportWithResponse call
-func ParseGetFiscalizationReportResponse(rsp *http.Response) (*GetFiscalizationReportResponse, error) {
-	bodyBytes, err := ioutil.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetFiscalizationReportResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
 	}
 
 	return response, nil
