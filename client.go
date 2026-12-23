@@ -12770,9 +12770,6 @@ type Subtransaction struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	Currency  *string    `json:"currency,omitempty"`
 
-	// Whether a bank transfer was made in person or at the merchant's premises.
-	CzechEetContactPayment *bool `json:"czech_eet_contact_payment,omitempty"`
-
 	// Whether EET applicability was determined when this payment was accepted.
 	CzechEetDecisionRecorded *bool                       `json:"czech_eet_decision_recorded,omitempty"`
 	Data                     *SubtransactionData         `json:"data,omitempty"`
