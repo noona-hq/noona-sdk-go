@@ -13363,12 +13363,18 @@ type UpdateVerificationStatus string
 // User defines model for User.
 type User struct {
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	ActiveCompany  *ExpandableCompany   `json:"active_company,omitempty"`
-	Companies      *ExpandableCompanies `json:"companies,omitempty"`
-	Connections    *UserConnections     `json:"connections,omitempty"`
-	DeveloperAdmin *bool                `json:"developer_admin,omitempty"`
-	Email          *string              `json:"email,omitempty"`
-	Employees      *Employees           `json:"employees,omitempty"`
+	ActiveCompany *ExpandableCompany   `json:"active_company,omitempty"`
+	Companies     *ExpandableCompanies `json:"companies,omitempty"`
+	Connections   *UserConnections     `json:"connections,omitempty"`
+
+	// When the user account was created
+	CreatedAt      *time.Time `json:"created_at,omitempty"`
+	DeveloperAdmin *bool      `json:"developer_admin,omitempty"`
+	Email          *string    `json:"email,omitempty"`
+
+	// Whether the user's primary email address has been verified
+	EmailVerified *bool      `json:"email_verified,omitempty"`
+	Employees     *Employees `json:"employees,omitempty"`
 
 	// Indicates whether the user has ever been associated with any company
 	HasOnboarded *bool            `json:"has_onboarded,omitempty"`
