@@ -1296,6 +1296,7 @@ const (
 	InvalidScope         OAuthErrorCode = "invalid_scope"
 	SlowDown             OAuthErrorCode = "slow_down"
 	UnauthorizedClient   OAuthErrorCode = "unauthorized_client"
+	UnsupportedGrantType OAuthErrorCode = "unsupported_grant_type"
 )
 
 // Defines values for OAuthScope.
@@ -9540,7 +9541,8 @@ type OAuthConsentResponse struct {
 
 // OAuthError defines model for OAuthError.
 type OAuthError struct {
-	Error OAuthErrorCode `json:"error"`
+	Error            OAuthErrorCode `json:"error"`
+	ErrorDescription *string        `json:"error_description,omitempty"`
 }
 
 // OAuthErrorCode defines model for OAuthErrorCode.
@@ -71584,11 +71586,9 @@ func (r GetOAuthPublicKeyResponse) StatusCode() int {
 type RevokeOAuthTokenResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON400      *struct {
-		union json.RawMessage
-	}
-	JSON401 *OAuthError
-	JSON429 *Error
+	JSON400      *OAuthError
+	JSON401      *OAuthError
+	JSON429      *Error
 }
 
 // Status returns HTTPResponse.Status
@@ -71723,11 +71723,9 @@ type GetOAuthTokenResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *OAuthToken
-	JSON400      *struct {
-		union json.RawMessage
-	}
-	JSON401 *OAuthError
-	JSON429 *Error
+	JSON400      *OAuthError
+	JSON401      *OAuthError
+	JSON429      *Error
 }
 
 // Status returns HTTPResponse.Status
@@ -87870,9 +87868,7 @@ func ParseRevokeOAuthTokenResponse(rsp *http.Response) (*RevokeOAuthTokenRespons
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest struct {
-			union json.RawMessage
-		}
+		var dest OAuthError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -88063,9 +88059,7 @@ func ParseGetOAuthTokenResponse(rsp *http.Response) (*GetOAuthTokenResponse, err
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest struct {
-			union json.RawMessage
-		}
+		var dest OAuthError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
