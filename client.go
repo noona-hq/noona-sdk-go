@@ -8414,6 +8414,20 @@ type IssuerCzechEETSettings struct {
 	Mode        IssuerCzechEETMode                   `json:"mode"`
 }
 
+// IssuerQRPaymentSettings defines model for IssuerQRPaymentSettings.
+type IssuerQRPaymentSettings struct {
+	// Czech domestic account number including the bank code.
+	AccountNumber *string `json:"account_number,omitempty"`
+	Enabled       bool    `json:"enabled"`
+}
+
+// IssuerQRPaymentSettingsUpdate defines model for IssuerQRPaymentSettingsUpdate.
+type IssuerQRPaymentSettingsUpdate struct {
+	// Czech domestic account in the format [prefix-]number/bank_code. Surrounding whitespace is trimmed. Required when enabled. Omit or leave blank when disabled to clear the account.
+	AccountNumber *string `json:"account_number,omitempty"`
+	Enabled       *bool   `json:"enabled"`
+}
+
 // IssuerVATAssignment defines model for IssuerVATAssignment.
 type IssuerVATAssignment struct {
 	// [Expandable](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
@@ -15364,6 +15378,9 @@ type ListIssuersParams struct {
 	Filter *IssuersFilter `form:"filter,omitempty" json:"filter,omitempty"`
 }
 
+// UpdateIssuerQRPaymentSettingsJSONBody defines parameters for UpdateIssuerQRPaymentSettings.
+type UpdateIssuerQRPaymentSettingsJSONBody IssuerQRPaymentSettingsUpdate
+
 // GetIssuerVATDefaultParams defines parameters for GetIssuerVATDefault.
 type GetIssuerVATDefaultParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
@@ -18949,6 +18966,9 @@ type BulkUpdateEventTypesJSONRequestBody BulkUpdateEventTypesJSONBody
 // BulkCreateEventTypesJSONRequestBody defines body for BulkCreateEventTypes for application/json ContentType.
 type BulkCreateEventTypesJSONRequestBody BulkCreateEventTypesJSONBody
 
+// UpdateIssuerQRPaymentSettingsJSONRequestBody defines body for UpdateIssuerQRPaymentSettings for application/json ContentType.
+type UpdateIssuerQRPaymentSettingsJSONRequestBody UpdateIssuerQRPaymentSettingsJSONBody
+
 // UpdateIssuerVATDefaultJSONRequestBody defines body for UpdateIssuerVATDefault for application/json ContentType.
 type UpdateIssuerVATDefaultJSONRequestBody UpdateIssuerVATDefaultJSONBody
 
@@ -22280,6 +22300,14 @@ type ClientInterface interface {
 	// ListIssuers request
 	ListIssuers(ctx context.Context, companyId string, params *ListIssuersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetIssuerQRPaymentSettings request
+	GetIssuerQRPaymentSettings(ctx context.Context, companyId string, issuerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateIssuerQRPaymentSettings request with any body
+	UpdateIssuerQRPaymentSettingsWithBody(ctx context.Context, companyId string, issuerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateIssuerQRPaymentSettings(ctx context.Context, companyId string, issuerId string, body UpdateIssuerQRPaymentSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetIssuerVATDefault request
 	GetIssuerVATDefault(ctx context.Context, companyId string, issuerId string, params *GetIssuerVATDefaultParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -24761,6 +24789,42 @@ func (c *Client) ListImportJobs(ctx context.Context, companyId string, params *L
 
 func (c *Client) ListIssuers(ctx context.Context, companyId string, params *ListIssuersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListIssuersRequest(c.Server, companyId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetIssuerQRPaymentSettings(ctx context.Context, companyId string, issuerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetIssuerQRPaymentSettingsRequest(c.Server, companyId, issuerId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateIssuerQRPaymentSettingsWithBody(ctx context.Context, companyId string, issuerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateIssuerQRPaymentSettingsRequestWithBody(c.Server, companyId, issuerId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateIssuerQRPaymentSettings(ctx context.Context, companyId string, issuerId string, body UpdateIssuerQRPaymentSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateIssuerQRPaymentSettingsRequest(c.Server, companyId, issuerId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -36790,6 +36854,101 @@ func NewListIssuersRequest(server string, companyId string, params *ListIssuersP
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewGetIssuerQRPaymentSettingsRequest generates requests for GetIssuerQRPaymentSettings
+func NewGetIssuerQRPaymentSettingsRequest(server string, companyId string, issuerId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "company_id", runtime.ParamLocationPath, companyId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "issuer_id", runtime.ParamLocationPath, issuerId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/hq/companies/%s/issuers/%s/qr-payment-settings", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateIssuerQRPaymentSettingsRequest calls the generic UpdateIssuerQRPaymentSettings builder with application/json body
+func NewUpdateIssuerQRPaymentSettingsRequest(server string, companyId string, issuerId string, body UpdateIssuerQRPaymentSettingsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateIssuerQRPaymentSettingsRequestWithBody(server, companyId, issuerId, "application/json", bodyReader)
+}
+
+// NewUpdateIssuerQRPaymentSettingsRequestWithBody generates requests for UpdateIssuerQRPaymentSettings with any type of body
+func NewUpdateIssuerQRPaymentSettingsRequestWithBody(server string, companyId string, issuerId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "company_id", runtime.ParamLocationPath, companyId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "issuer_id", runtime.ParamLocationPath, issuerId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/hq/companies/%s/issuers/%s/qr-payment-settings", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -63819,6 +63978,14 @@ type ClientWithResponsesInterface interface {
 	// ListIssuers request
 	ListIssuersWithResponse(ctx context.Context, companyId string, params *ListIssuersParams, reqEditors ...RequestEditorFn) (*ListIssuersResponse, error)
 
+	// GetIssuerQRPaymentSettings request
+	GetIssuerQRPaymentSettingsWithResponse(ctx context.Context, companyId string, issuerId string, reqEditors ...RequestEditorFn) (*GetIssuerQRPaymentSettingsResponse, error)
+
+	// UpdateIssuerQRPaymentSettings request with any body
+	UpdateIssuerQRPaymentSettingsWithBodyWithResponse(ctx context.Context, companyId string, issuerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateIssuerQRPaymentSettingsResponse, error)
+
+	UpdateIssuerQRPaymentSettingsWithResponse(ctx context.Context, companyId string, issuerId string, body UpdateIssuerQRPaymentSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateIssuerQRPaymentSettingsResponse, error)
+
 	// GetIssuerVATDefault request
 	GetIssuerVATDefaultWithResponse(ctx context.Context, companyId string, issuerId string, params *GetIssuerVATDefaultParams, reqEditors ...RequestEditorFn) (*GetIssuerVATDefaultResponse, error)
 
@@ -66841,6 +67008,50 @@ func (r ListIssuersResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r ListIssuersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetIssuerQRPaymentSettingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *IssuerQRPaymentSettings
+}
+
+// Status returns HTTPResponse.Status
+func (r GetIssuerQRPaymentSettingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetIssuerQRPaymentSettingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type UpdateIssuerQRPaymentSettingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *IssuerQRPaymentSettings
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateIssuerQRPaymentSettingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateIssuerQRPaymentSettingsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -75913,6 +76124,32 @@ func (c *ClientWithResponses) ListIssuersWithResponse(ctx context.Context, compa
 	return ParseListIssuersResponse(rsp)
 }
 
+// GetIssuerQRPaymentSettingsWithResponse request returning *GetIssuerQRPaymentSettingsResponse
+func (c *ClientWithResponses) GetIssuerQRPaymentSettingsWithResponse(ctx context.Context, companyId string, issuerId string, reqEditors ...RequestEditorFn) (*GetIssuerQRPaymentSettingsResponse, error) {
+	rsp, err := c.GetIssuerQRPaymentSettings(ctx, companyId, issuerId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetIssuerQRPaymentSettingsResponse(rsp)
+}
+
+// UpdateIssuerQRPaymentSettingsWithBodyWithResponse request with arbitrary body returning *UpdateIssuerQRPaymentSettingsResponse
+func (c *ClientWithResponses) UpdateIssuerQRPaymentSettingsWithBodyWithResponse(ctx context.Context, companyId string, issuerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateIssuerQRPaymentSettingsResponse, error) {
+	rsp, err := c.UpdateIssuerQRPaymentSettingsWithBody(ctx, companyId, issuerId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateIssuerQRPaymentSettingsResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateIssuerQRPaymentSettingsWithResponse(ctx context.Context, companyId string, issuerId string, body UpdateIssuerQRPaymentSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateIssuerQRPaymentSettingsResponse, error) {
+	rsp, err := c.UpdateIssuerQRPaymentSettings(ctx, companyId, issuerId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateIssuerQRPaymentSettingsResponse(rsp)
+}
+
 // GetIssuerVATDefaultWithResponse request returning *GetIssuerVATDefaultResponse
 func (c *ClientWithResponses) GetIssuerVATDefaultWithResponse(ctx context.Context, companyId string, issuerId string, params *GetIssuerVATDefaultParams, reqEditors ...RequestEditorFn) (*GetIssuerVATDefaultResponse, error) {
 	rsp, err := c.GetIssuerVATDefault(ctx, companyId, issuerId, params, reqEditors...)
@@ -82298,6 +82535,58 @@ func ParseListIssuersResponse(rsp *http.Response) (*ListIssuersResponse, error) 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Issuers
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetIssuerQRPaymentSettingsResponse parses an HTTP response from a GetIssuerQRPaymentSettingsWithResponse call
+func ParseGetIssuerQRPaymentSettingsResponse(rsp *http.Response) (*GetIssuerQRPaymentSettingsResponse, error) {
+	bodyBytes, err := ioutil.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetIssuerQRPaymentSettingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest IssuerQRPaymentSettings
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateIssuerQRPaymentSettingsResponse parses an HTTP response from a UpdateIssuerQRPaymentSettingsWithResponse call
+func ParseUpdateIssuerQRPaymentSettingsResponse(rsp *http.Response) (*UpdateIssuerQRPaymentSettingsResponse, error) {
+	bodyBytes, err := ioutil.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateIssuerQRPaymentSettingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest IssuerQRPaymentSettings
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
