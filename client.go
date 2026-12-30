@@ -13724,7 +13724,7 @@ type VerifoneTerminalUpdate struct {
 	// User ID or Company ID to attach the terminal to. Set to empty string to disconnect.
 	Issuer string `json:"issuer"`
 
-	// Verifone terminal ID (serial number)
+	// Serial number of the terminal to attach, or the `id` of the connected terminal to disconnect
 	TerminalId string `json:"terminal_id"`
 }
 
