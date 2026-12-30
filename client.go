@@ -12876,6 +12876,12 @@ type SubtransactionDataVoucher struct {
 // SubtransactionDataVoucherType defines model for SubtransactionDataVoucher.Type.
 type SubtransactionDataVoucherType string
 
+// SubtransactionQRPayment defines model for SubtransactionQRPayment.
+type SubtransactionQRPayment struct {
+	// SPAYD string to encode unchanged in a QR code using the issuer's current account.
+	Payload string `json:"payload"`
+}
+
 // Subtransactions defines model for Subtransactions.
 type Subtransactions []Subtransaction
 
@@ -23451,6 +23457,9 @@ type ClientInterface interface {
 	// GetSubtransaction request
 	GetSubtransaction(ctx context.Context, subtransactionId string, params *GetSubtransactionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetSubtransactionQRPayment request
+	GetSubtransactionQRPayment(ctx context.Context, subtransactionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// UpdateTask request with any body
 	UpdateTaskWithBody(ctx context.Context, taskId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -29805,6 +29814,18 @@ func (c *Client) DeleteSubtransaction(ctx context.Context, subtransactionId stri
 
 func (c *Client) GetSubtransaction(ctx context.Context, subtransactionId string, params *GetSubtransactionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSubtransactionRequest(c.Server, subtransactionId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetSubtransactionQRPayment(ctx context.Context, subtransactionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSubtransactionQRPaymentRequest(c.Server, subtransactionId)
 	if err != nil {
 		return nil, err
 	}
@@ -59523,6 +59544,40 @@ func NewGetSubtransactionRequest(server string, subtransactionId string, params 
 	return req, nil
 }
 
+// NewGetSubtransactionQRPaymentRequest generates requests for GetSubtransactionQRPayment
+func NewGetSubtransactionQRPaymentRequest(server string, subtransactionId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "subtransaction_id", runtime.ParamLocationPath, subtransactionId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/hq/subtransactions/%s/qr-payment", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewUpdateTaskRequest calls the generic UpdateTask builder with application/json body
 func NewUpdateTaskRequest(server string, taskId string, body UpdateTaskJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -65128,6 +65183,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetSubtransaction request
 	GetSubtransactionWithResponse(ctx context.Context, subtransactionId string, params *GetSubtransactionParams, reqEditors ...RequestEditorFn) (*GetSubtransactionResponse, error)
+
+	// GetSubtransactionQRPayment request
+	GetSubtransactionQRPaymentWithResponse(ctx context.Context, subtransactionId string, reqEditors ...RequestEditorFn) (*GetSubtransactionQRPaymentResponse, error)
 
 	// UpdateTask request with any body
 	UpdateTaskWithBodyWithResponse(ctx context.Context, taskId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTaskResponse, error)
@@ -73940,6 +73998,28 @@ func (r GetSubtransactionResponse) StatusCode() int {
 	return 0
 }
 
+type GetSubtransactionQRPaymentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *SubtransactionQRPayment
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSubtransactionQRPaymentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSubtransactionQRPaymentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type UpdateTaskResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -79781,6 +79861,15 @@ func (c *ClientWithResponses) GetSubtransactionWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseGetSubtransactionResponse(rsp)
+}
+
+// GetSubtransactionQRPaymentWithResponse request returning *GetSubtransactionQRPaymentResponse
+func (c *ClientWithResponses) GetSubtransactionQRPaymentWithResponse(ctx context.Context, subtransactionId string, reqEditors ...RequestEditorFn) (*GetSubtransactionQRPaymentResponse, error) {
+	rsp, err := c.GetSubtransactionQRPayment(ctx, subtransactionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSubtransactionQRPaymentResponse(rsp)
 }
 
 // UpdateTaskWithBodyWithResponse request with arbitrary body returning *UpdateTaskResponse
@@ -90520,6 +90609,32 @@ func ParseGetSubtransactionResponse(rsp *http.Response) (*GetSubtransactionRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Subtransaction
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetSubtransactionQRPaymentResponse parses an HTTP response from a GetSubtransactionQRPaymentWithResponse call
+func ParseGetSubtransactionQRPaymentResponse(rsp *http.Response) (*GetSubtransactionQRPaymentResponse, error) {
+	bodyBytes, err := ioutil.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSubtransactionQRPaymentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SubtransactionQRPayment
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
