@@ -22,7 +22,6 @@ import (
 )
 
 const (
-	AgentTokenAuthScopes     = "AgentTokenAuth.Scopes"
 	AssistantTokenAuthScopes = "AssistantTokenAuth.Scopes"
 	BearerTokenAuthScopes    = "BearerTokenAuth.Scopes"
 	DeviceTokenAuthScopes    = "DeviceTokenAuth.Scopes"
@@ -217,11 +216,6 @@ const (
 	AdyenOnboardingStatusPending    AdyenOnboardingStatus = "pending"
 	AdyenOnboardingStatusRejected   AdyenOnboardingStatus = "rejected"
 	AdyenOnboardingStatusValid      AdyenOnboardingStatus = "valid"
-)
-
-// Defines values for AgentExclusiveScope.
-const (
-	AgentCompaniesRead AgentExclusiveScope = "agent.companies:read"
 )
 
 // Defines values for ApplicationPaymentType.
@@ -3053,17 +3047,6 @@ type AdyenOnboardingStatus string
 type AdyenTransferInstrument struct {
 	union json.RawMessage
 }
-
-// AgentClientScope defines model for AgentClientScope.
-type AgentClientScope struct {
-	union json.RawMessage
-}
-
-// AgentClientScopes defines model for AgentClientScopes.
-type AgentClientScopes []AgentClientScope
-
-// AgentExclusiveScope defines model for AgentExclusiveScope.
-type AgentExclusiveScope string
 
 // AllPricing defines model for AllPricing.
 type AllPricing []Pricing
@@ -14697,24 +14680,6 @@ type UpdateAdParams struct {
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
-// AgentListCompaniesParams defines parameters for AgentListCompanies.
-type AgentListCompaniesParams struct {
-	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
-	Select *Select `form:"select,omitempty" json:"select,omitempty"`
-
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
-
-	// Search companies by name (case-insensitive partial match)
-	Search *string `form:"search,omitempty" json:"search,omitempty"`
-
-	// Filter by company vertical
-	Vertical *CompanyVertical `form:"vertical,omitempty" json:"vertical,omitempty"`
-
-	// [Pagination](https://api.noona.is/docs/working-with-the-apis/pagination)
-	Pagination *Pagination `form:"pagination,omitempty" json:"pagination,omitempty"`
-}
-
 // ListAmbiencesParams defines parameters for ListAmbiences.
 type ListAmbiencesParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
@@ -19517,40 +19482,6 @@ func (t *AdyenTransferInstrument) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-func (t AgentClientScope) AsOAuthScope() (OAuthScope, error) {
-	var body OAuthScope
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-func (t *AgentClientScope) FromOAuthScope(v OAuthScope) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-func (t AgentClientScope) AsAgentExclusiveScope() (AgentExclusiveScope, error) {
-	var body AgentExclusiveScope
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-func (t *AgentClientScope) FromAgentExclusiveScope(v AgentExclusiveScope) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-func (t AgentClientScope) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AgentClientScope) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 func (t Attribution) AsAdAttribution() (AdAttribution, error) {
 	var body AdAttribution
 	err := json.Unmarshal(t.union, &body)
@@ -22141,9 +22072,6 @@ type ClientInterface interface {
 
 	UpdateAd(ctx context.Context, adId string, params *UpdateAdParams, body UpdateAdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AgentListCompanies request
-	AgentListCompanies(ctx context.Context, params *AgentListCompaniesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ListAmbiences request
 	ListAmbiences(ctx context.Context, params *ListAmbiencesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -23955,18 +23883,6 @@ func (c *Client) UpdateAdWithBody(ctx context.Context, adId string, params *Upda
 
 func (c *Client) UpdateAd(ctx context.Context, adId string, params *UpdateAdParams, body UpdateAdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateAdRequest(c.Server, adId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) AgentListCompanies(ctx context.Context, params *AgentListCompaniesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAgentListCompaniesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -31933,111 +31849,6 @@ func NewUpdateAdRequestWithBody(server string, adId string, params *UpdateAdPara
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewAgentListCompaniesRequest generates requests for AgentListCompanies
-func NewAgentListCompaniesRequest(server string, params *AgentListCompaniesParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/hq/agent/companies")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	queryValues := queryURL.Query()
-
-	if params.Select != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "select", runtime.ParamLocationQuery, *params.Select); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Expand != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "expand", runtime.ParamLocationQuery, *params.Expand); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Search != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "search", runtime.ParamLocationQuery, *params.Search); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Vertical != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "vertical", runtime.ParamLocationQuery, *params.Vertical); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Pagination != nil {
-
-		if queryParamBuf, err := json.Marshal(*params.Pagination); err != nil {
-			return nil, err
-		} else {
-			queryValues.Add("pagination", string(queryParamBuf))
-		}
-
-	}
-
-	queryURL.RawQuery = queryValues.Encode()
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -63800,9 +63611,6 @@ type ClientWithResponsesInterface interface {
 
 	UpdateAdWithResponse(ctx context.Context, adId string, params *UpdateAdParams, body UpdateAdJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAdResponse, error)
 
-	// AgentListCompanies request
-	AgentListCompaniesWithResponse(ctx context.Context, params *AgentListCompaniesParams, reqEditors ...RequestEditorFn) (*AgentListCompaniesResponse, error)
-
 	// ListAmbiences request
 	ListAmbiencesWithResponse(ctx context.Context, params *ListAmbiencesParams, reqEditors ...RequestEditorFn) (*ListAmbiencesResponse, error)
 
@@ -65697,28 +65505,6 @@ func (r UpdateAdResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r UpdateAdResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type AgentListCompaniesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *CompaniesResponse
-}
-
-// Status returns HTTPResponse.Status
-func (r AgentListCompaniesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AgentListCompaniesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -75485,15 +75271,6 @@ func (c *ClientWithResponses) UpdateAdWithResponse(ctx context.Context, adId str
 	return ParseUpdateAdResponse(rsp)
 }
 
-// AgentListCompaniesWithResponse request returning *AgentListCompaniesResponse
-func (c *ClientWithResponses) AgentListCompaniesWithResponse(ctx context.Context, params *AgentListCompaniesParams, reqEditors ...RequestEditorFn) (*AgentListCompaniesResponse, error) {
-	rsp, err := c.AgentListCompanies(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAgentListCompaniesResponse(rsp)
-}
-
 // ListAmbiencesWithResponse request returning *ListAmbiencesResponse
 func (c *ClientWithResponses) ListAmbiencesWithResponse(ctx context.Context, params *ListAmbiencesParams, reqEditors ...RequestEditorFn) (*ListAmbiencesResponse, error) {
 	rsp, err := c.ListAmbiences(ctx, params, reqEditors...)
@@ -80899,32 +80676,6 @@ func ParseUpdateAdResponse(rsp *http.Response) (*UpdateAdResponse, error) {
 			return nil, err
 		}
 		response.JSON400 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseAgentListCompaniesResponse parses an HTTP response from a AgentListCompaniesWithResponse call
-func ParseAgentListCompaniesResponse(rsp *http.Response) (*AgentListCompaniesResponse, error) {
-	bodyBytes, err := ioutil.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AgentListCompaniesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CompaniesResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
 
 	}
 
