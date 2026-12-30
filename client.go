@@ -17545,35 +17545,11 @@ type GetPricingByCountryCodeParams struct {
 // GetPricingByCountryCodeParamsProduct defines parameters for GetPricingByCountryCode.
 type GetPricingByCountryCodeParamsProduct string
 
-// ListProductGroupsLegacyParams defines parameters for ListProductGroupsLegacy.
-type ListProductGroupsLegacyParams struct {
-	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
-	Select *Select `form:"select,omitempty" json:"select,omitempty"`
-
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
-
-	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
-	Sort *Sort `form:"sort,omitempty" json:"sort,omitempty"`
-
-	// [Pagination](https://api.noona.is/docs/working-with-the-apis/pagination)
-	Pagination *Pagination `form:"pagination,omitempty" json:"pagination,omitempty"`
-}
-
 // CreateProductGroupJSONBody defines parameters for CreateProductGroup.
 type CreateProductGroupJSONBody ProductGroup
 
 // CreateProductGroupParams defines parameters for CreateProductGroup.
 type CreateProductGroupParams struct {
-	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
-	Select *Select `form:"select,omitempty" json:"select,omitempty"`
-
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
-}
-
-// ListGroupsAndProductsLegacyParams defines parameters for ListGroupsAndProductsLegacy.
-type ListGroupsAndProductsLegacyParams struct {
 	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
 	Select *Select `form:"select,omitempty" json:"select,omitempty"`
 
@@ -17621,25 +17597,6 @@ type UpdateProductGroupParams struct {
 
 	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
 	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
-}
-
-// ListProductsLegacyParams defines parameters for ListProductsLegacy.
-type ListProductsLegacyParams struct {
-	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
-	Select *Select `form:"select,omitempty" json:"select,omitempty"`
-
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	Expand *Expand        `form:"expand,omitempty" json:"expand,omitempty"`
-	Filter *ProductFilter `form:"filter,omitempty" json:"filter,omitempty"`
-
-	// [Sorting](https://api.noona.is/docs/working-with-the-apis/sorting)
-	Sort *Sort `form:"sort,omitempty" json:"sort,omitempty"`
-
-	// [Pagination](https://api.noona.is/docs/working-with-the-apis/pagination)
-	Pagination *Pagination `form:"pagination,omitempty" json:"pagination,omitempty"`
-
-	// Use filter instead.
-	Barcode *string `form:"barcode,omitempty" json:"barcode,omitempty"`
 }
 
 // CreateProductJSONBody defines parameters for CreateProduct.
@@ -18049,24 +18006,6 @@ type RefundMarketplaceSaleParams struct {
 
 // SendTransactionReceiptJSONBody defines parameters for SendTransactionReceipt.
 type SendTransactionReceiptJSONBody SendTransactionReceiptRequest
-
-// DeprecatedListSubtransactionsParams defines parameters for DeprecatedListSubtransactions.
-type DeprecatedListSubtransactionsParams struct {
-	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
-	Select *Select `form:"select,omitempty" json:"select,omitempty"`
-
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
-}
-
-// DeprecatedGetSubtransactionParams defines parameters for DeprecatedGetSubtransaction.
-type DeprecatedGetSubtransactionParams struct {
-	// [Field Selector](https://api.noona.is/docs/working-with-the-apis/select)
-	Select *Select `form:"select,omitempty" json:"select,omitempty"`
-
-	// [Expandable attributes](https://api.noona.is/docs/working-with-the-apis/expandable-attributes)
-	Expand *Expand `form:"expand,omitempty" json:"expand,omitempty"`
-}
 
 // CreateScheduledEventJSONBody defines parameters for CreateScheduledEvent.
 type CreateScheduledEventJSONBody ScheduledEventCreate
@@ -23155,16 +23094,10 @@ type ClientInterface interface {
 	// GetPricingByCountryCode request
 	GetPricingByCountryCode(ctx context.Context, countryCode string, params *GetPricingByCountryCodeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListProductGroupsLegacy request
-	ListProductGroupsLegacy(ctx context.Context, params *ListProductGroupsLegacyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// CreateProductGroup request with any body
 	CreateProductGroupWithBody(ctx context.Context, params *CreateProductGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CreateProductGroup(ctx context.Context, params *CreateProductGroupParams, body CreateProductGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListGroupsAndProductsLegacy request
-	ListGroupsAndProductsLegacy(ctx context.Context, params *ListGroupsAndProductsLegacyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateProductGroupsOrder request with any body
 	UpdateProductGroupsOrderWithBody(ctx context.Context, params *UpdateProductGroupsOrderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -23181,9 +23114,6 @@ type ClientInterface interface {
 	UpdateProductGroupWithBody(ctx context.Context, id string, params *UpdateProductGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	UpdateProductGroup(ctx context.Context, id string, params *UpdateProductGroupParams, body UpdateProductGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListProductsLegacy request
-	ListProductsLegacy(ctx context.Context, params *ListProductsLegacyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProduct request with any body
 	CreateProductWithBody(ctx context.Context, params *CreateProductParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -23341,12 +23271,6 @@ type ClientInterface interface {
 	SendTransactionReceiptWithBody(ctx context.Context, saleId string, transactionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	SendTransactionReceipt(ctx context.Context, saleId string, transactionId string, body SendTransactionReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeprecatedListSubtransactions request
-	DeprecatedListSubtransactions(ctx context.Context, saleId string, transactionId string, params *DeprecatedListSubtransactionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeprecatedGetSubtransaction request
-	DeprecatedGetSubtransaction(ctx context.Context, saleId string, transactionId string, id string, params *DeprecatedGetSubtransactionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateScheduledEvent request with any body
 	CreateScheduledEventWithBody(ctx context.Context, params *CreateScheduledEventParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -28492,18 +28416,6 @@ func (c *Client) GetPricingByCountryCode(ctx context.Context, countryCode string
 	return c.Client.Do(req)
 }
 
-func (c *Client) ListProductGroupsLegacy(ctx context.Context, params *ListProductGroupsLegacyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListProductGroupsLegacyRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 func (c *Client) CreateProductGroupWithBody(ctx context.Context, params *CreateProductGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateProductGroupRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
@@ -28518,18 +28430,6 @@ func (c *Client) CreateProductGroupWithBody(ctx context.Context, params *CreateP
 
 func (c *Client) CreateProductGroup(ctx context.Context, params *CreateProductGroupParams, body CreateProductGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateProductGroupRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) ListGroupsAndProductsLegacy(ctx context.Context, params *ListGroupsAndProductsLegacyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListGroupsAndProductsLegacyRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -28602,18 +28502,6 @@ func (c *Client) UpdateProductGroupWithBody(ctx context.Context, id string, para
 
 func (c *Client) UpdateProductGroup(ctx context.Context, id string, params *UpdateProductGroupParams, body UpdateProductGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateProductGroupRequest(c.Server, id, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) ListProductsLegacy(ctx context.Context, params *ListProductsLegacyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListProductsLegacyRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -29322,30 +29210,6 @@ func (c *Client) SendTransactionReceiptWithBody(ctx context.Context, saleId stri
 
 func (c *Client) SendTransactionReceipt(ctx context.Context, saleId string, transactionId string, body SendTransactionReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSendTransactionReceiptRequest(c.Server, saleId, transactionId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) DeprecatedListSubtransactions(ctx context.Context, saleId string, transactionId string, params *DeprecatedListSubtransactionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeprecatedListSubtransactionsRequest(c.Server, saleId, transactionId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) DeprecatedGetSubtransaction(ctx context.Context, saleId string, transactionId string, id string, params *DeprecatedGetSubtransactionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeprecatedGetSubtransactionRequest(c.Server, saleId, transactionId, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -53538,89 +53402,6 @@ func NewGetPricingByCountryCodeRequest(server string, countryCode string, params
 	return req, nil
 }
 
-// NewListProductGroupsLegacyRequest generates requests for ListProductGroupsLegacy
-func NewListProductGroupsLegacyRequest(server string, params *ListProductGroupsLegacyParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/hq/product_groups")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	queryValues := queryURL.Query()
-
-	if params.Select != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "select", runtime.ParamLocationQuery, *params.Select); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Expand != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "expand", runtime.ParamLocationQuery, *params.Expand); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Sort != nil {
-
-		if queryParamBuf, err := json.Marshal(*params.Sort); err != nil {
-			return nil, err
-		} else {
-			queryValues.Add("sort", string(queryParamBuf))
-		}
-
-	}
-
-	if params.Pagination != nil {
-
-		if queryParamBuf, err := json.Marshal(*params.Pagination); err != nil {
-			return nil, err
-		} else {
-			queryValues.Add("pagination", string(queryParamBuf))
-		}
-
-	}
-
-	queryURL.RawQuery = queryValues.Encode()
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewCreateProductGroupRequest calls the generic CreateProductGroup builder with application/json body
 func NewCreateProductGroupRequest(server string, params *CreateProductGroupParams, body CreateProductGroupJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -53693,69 +53474,6 @@ func NewCreateProductGroupRequestWithBody(server string, params *CreateProductGr
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListGroupsAndProductsLegacyRequest generates requests for ListGroupsAndProductsLegacy
-func NewListGroupsAndProductsLegacyRequest(server string, params *ListGroupsAndProductsLegacyParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/hq/product_groups/expanded")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	queryValues := queryURL.Query()
-
-	if params.Select != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "select", runtime.ParamLocationQuery, *params.Select); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Expand != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "expand", runtime.ParamLocationQuery, *params.Expand); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	queryURL.RawQuery = queryValues.Encode()
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -54055,115 +53773,6 @@ func NewUpdateProductGroupRequestWithBody(server string, id string, params *Upda
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListProductsLegacyRequest generates requests for ListProductsLegacy
-func NewListProductsLegacyRequest(server string, params *ListProductsLegacyParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/hq/products")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	queryValues := queryURL.Query()
-
-	if params.Select != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "select", runtime.ParamLocationQuery, *params.Select); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Expand != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "expand", runtime.ParamLocationQuery, *params.Expand); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Filter != nil {
-
-		if queryParamBuf, err := json.Marshal(*params.Filter); err != nil {
-			return nil, err
-		} else {
-			queryValues.Add("filter", string(queryParamBuf))
-		}
-
-	}
-
-	if params.Sort != nil {
-
-		if queryParamBuf, err := json.Marshal(*params.Sort); err != nil {
-			return nil, err
-		} else {
-			queryValues.Add("sort", string(queryParamBuf))
-		}
-
-	}
-
-	if params.Pagination != nil {
-
-		if queryParamBuf, err := json.Marshal(*params.Pagination); err != nil {
-			return nil, err
-		} else {
-			queryValues.Add("pagination", string(queryParamBuf))
-		}
-
-	}
-
-	if params.Barcode != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "barcode", runtime.ParamLocationQuery, *params.Barcode); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	queryURL.RawQuery = queryValues.Encode()
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -57122,167 +56731,6 @@ func NewSendTransactionReceiptRequestWithBody(server string, saleId string, tran
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeprecatedListSubtransactionsRequest generates requests for DeprecatedListSubtransactions
-func NewDeprecatedListSubtransactionsRequest(server string, saleId string, transactionId string, params *DeprecatedListSubtransactionsParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "sale_id", runtime.ParamLocationPath, saleId)
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "transaction_id", runtime.ParamLocationPath, transactionId)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/hq/sales/%s/transactions/%s/subtransactions", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	queryValues := queryURL.Query()
-
-	if params.Select != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "select", runtime.ParamLocationQuery, *params.Select); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Expand != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "expand", runtime.ParamLocationQuery, *params.Expand); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	queryURL.RawQuery = queryValues.Encode()
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewDeprecatedGetSubtransactionRequest generates requests for DeprecatedGetSubtransaction
-func NewDeprecatedGetSubtransactionRequest(server string, saleId string, transactionId string, id string, params *DeprecatedGetSubtransactionParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "sale_id", runtime.ParamLocationPath, saleId)
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "transaction_id", runtime.ParamLocationPath, transactionId)
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/hq/sales/%s/transactions/%s/subtransactions/%s", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	queryValues := queryURL.Query()
-
-	if params.Select != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "select", runtime.ParamLocationQuery, *params.Select); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	if params.Expand != nil {
-
-		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "expand", runtime.ParamLocationQuery, *params.Expand); err != nil {
-			return nil, err
-		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-			return nil, err
-		} else {
-			for k, v := range parsed {
-				for _, v2 := range v {
-					queryValues.Add(k, v2)
-				}
-			}
-		}
-
-	}
-
-	queryURL.RawQuery = queryValues.Encode()
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -64882,16 +64330,10 @@ type ClientWithResponsesInterface interface {
 	// GetPricingByCountryCode request
 	GetPricingByCountryCodeWithResponse(ctx context.Context, countryCode string, params *GetPricingByCountryCodeParams, reqEditors ...RequestEditorFn) (*GetPricingByCountryCodeResponse, error)
 
-	// ListProductGroupsLegacy request
-	ListProductGroupsLegacyWithResponse(ctx context.Context, params *ListProductGroupsLegacyParams, reqEditors ...RequestEditorFn) (*ListProductGroupsLegacyResponse, error)
-
 	// CreateProductGroup request with any body
 	CreateProductGroupWithBodyWithResponse(ctx context.Context, params *CreateProductGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProductGroupResponse, error)
 
 	CreateProductGroupWithResponse(ctx context.Context, params *CreateProductGroupParams, body CreateProductGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProductGroupResponse, error)
-
-	// ListGroupsAndProductsLegacy request
-	ListGroupsAndProductsLegacyWithResponse(ctx context.Context, params *ListGroupsAndProductsLegacyParams, reqEditors ...RequestEditorFn) (*ListGroupsAndProductsLegacyResponse, error)
 
 	// UpdateProductGroupsOrder request with any body
 	UpdateProductGroupsOrderWithBodyWithResponse(ctx context.Context, params *UpdateProductGroupsOrderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProductGroupsOrderResponse, error)
@@ -64908,9 +64350,6 @@ type ClientWithResponsesInterface interface {
 	UpdateProductGroupWithBodyWithResponse(ctx context.Context, id string, params *UpdateProductGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProductGroupResponse, error)
 
 	UpdateProductGroupWithResponse(ctx context.Context, id string, params *UpdateProductGroupParams, body UpdateProductGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProductGroupResponse, error)
-
-	// ListProductsLegacy request
-	ListProductsLegacyWithResponse(ctx context.Context, params *ListProductsLegacyParams, reqEditors ...RequestEditorFn) (*ListProductsLegacyResponse, error)
 
 	// CreateProduct request with any body
 	CreateProductWithBodyWithResponse(ctx context.Context, params *CreateProductParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProductResponse, error)
@@ -65068,12 +64507,6 @@ type ClientWithResponsesInterface interface {
 	SendTransactionReceiptWithBodyWithResponse(ctx context.Context, saleId string, transactionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendTransactionReceiptResponse, error)
 
 	SendTransactionReceiptWithResponse(ctx context.Context, saleId string, transactionId string, body SendTransactionReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*SendTransactionReceiptResponse, error)
-
-	// DeprecatedListSubtransactions request
-	DeprecatedListSubtransactionsWithResponse(ctx context.Context, saleId string, transactionId string, params *DeprecatedListSubtransactionsParams, reqEditors ...RequestEditorFn) (*DeprecatedListSubtransactionsResponse, error)
-
-	// DeprecatedGetSubtransaction request
-	DeprecatedGetSubtransactionWithResponse(ctx context.Context, saleId string, transactionId string, id string, params *DeprecatedGetSubtransactionParams, reqEditors ...RequestEditorFn) (*DeprecatedGetSubtransactionResponse, error)
 
 	// CreateScheduledEvent request with any body
 	CreateScheduledEventWithBodyWithResponse(ctx context.Context, params *CreateScheduledEventParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScheduledEventResponse, error)
@@ -72254,28 +71687,6 @@ func (r GetPricingByCountryCodeResponse) StatusCode() int {
 	return 0
 }
 
-type ListProductGroupsLegacyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *ProductGroups
-}
-
-// Status returns HTTPResponse.Status
-func (r ListProductGroupsLegacyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListProductGroupsLegacyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
 type CreateProductGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -72292,28 +71703,6 @@ func (r CreateProductGroupResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r CreateProductGroupResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type ListGroupsAndProductsLegacyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *ProductGroupsExpanded
-}
-
-// Status returns HTTPResponse.Status
-func (r ListGroupsAndProductsLegacyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListGroupsAndProductsLegacyResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -72401,28 +71790,6 @@ func (r UpdateProductGroupResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r UpdateProductGroupResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type ListProductsLegacyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *Products
-}
-
-// Status returns HTTPResponse.Status
-func (r ListProductsLegacyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListProductsLegacyResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -73277,50 +72644,6 @@ func (r SendTransactionReceiptResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r SendTransactionReceiptResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type DeprecatedListSubtransactionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *Subtransactions
-}
-
-// Status returns HTTPResponse.Status
-func (r DeprecatedListSubtransactionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeprecatedListSubtransactionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type DeprecatedGetSubtransactionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *Subtransaction
-}
-
-// Status returns HTTPResponse.Status
-func (r DeprecatedGetSubtransactionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeprecatedGetSubtransactionResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -78895,15 +78218,6 @@ func (c *ClientWithResponses) GetPricingByCountryCodeWithResponse(ctx context.Co
 	return ParseGetPricingByCountryCodeResponse(rsp)
 }
 
-// ListProductGroupsLegacyWithResponse request returning *ListProductGroupsLegacyResponse
-func (c *ClientWithResponses) ListProductGroupsLegacyWithResponse(ctx context.Context, params *ListProductGroupsLegacyParams, reqEditors ...RequestEditorFn) (*ListProductGroupsLegacyResponse, error) {
-	rsp, err := c.ListProductGroupsLegacy(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListProductGroupsLegacyResponse(rsp)
-}
-
 // CreateProductGroupWithBodyWithResponse request with arbitrary body returning *CreateProductGroupResponse
 func (c *ClientWithResponses) CreateProductGroupWithBodyWithResponse(ctx context.Context, params *CreateProductGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProductGroupResponse, error) {
 	rsp, err := c.CreateProductGroupWithBody(ctx, params, contentType, body, reqEditors...)
@@ -78919,15 +78233,6 @@ func (c *ClientWithResponses) CreateProductGroupWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseCreateProductGroupResponse(rsp)
-}
-
-// ListGroupsAndProductsLegacyWithResponse request returning *ListGroupsAndProductsLegacyResponse
-func (c *ClientWithResponses) ListGroupsAndProductsLegacyWithResponse(ctx context.Context, params *ListGroupsAndProductsLegacyParams, reqEditors ...RequestEditorFn) (*ListGroupsAndProductsLegacyResponse, error) {
-	rsp, err := c.ListGroupsAndProductsLegacy(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListGroupsAndProductsLegacyResponse(rsp)
 }
 
 // UpdateProductGroupsOrderWithBodyWithResponse request with arbitrary body returning *UpdateProductGroupsOrderResponse
@@ -78980,15 +78285,6 @@ func (c *ClientWithResponses) UpdateProductGroupWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseUpdateProductGroupResponse(rsp)
-}
-
-// ListProductsLegacyWithResponse request returning *ListProductsLegacyResponse
-func (c *ClientWithResponses) ListProductsLegacyWithResponse(ctx context.Context, params *ListProductsLegacyParams, reqEditors ...RequestEditorFn) (*ListProductsLegacyResponse, error) {
-	rsp, err := c.ListProductsLegacy(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListProductsLegacyResponse(rsp)
 }
 
 // CreateProductWithBodyWithResponse request with arbitrary body returning *CreateProductResponse
@@ -79500,24 +78796,6 @@ func (c *ClientWithResponses) SendTransactionReceiptWithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParseSendTransactionReceiptResponse(rsp)
-}
-
-// DeprecatedListSubtransactionsWithResponse request returning *DeprecatedListSubtransactionsResponse
-func (c *ClientWithResponses) DeprecatedListSubtransactionsWithResponse(ctx context.Context, saleId string, transactionId string, params *DeprecatedListSubtransactionsParams, reqEditors ...RequestEditorFn) (*DeprecatedListSubtransactionsResponse, error) {
-	rsp, err := c.DeprecatedListSubtransactions(ctx, saleId, transactionId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeprecatedListSubtransactionsResponse(rsp)
-}
-
-// DeprecatedGetSubtransactionWithResponse request returning *DeprecatedGetSubtransactionResponse
-func (c *ClientWithResponses) DeprecatedGetSubtransactionWithResponse(ctx context.Context, saleId string, transactionId string, id string, params *DeprecatedGetSubtransactionParams, reqEditors ...RequestEditorFn) (*DeprecatedGetSubtransactionResponse, error) {
-	rsp, err := c.DeprecatedGetSubtransaction(ctx, saleId, transactionId, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeprecatedGetSubtransactionResponse(rsp)
 }
 
 // CreateScheduledEventWithBodyWithResponse request with arbitrary body returning *CreateScheduledEventResponse
@@ -88735,32 +88013,6 @@ func ParseGetPricingByCountryCodeResponse(rsp *http.Response) (*GetPricingByCoun
 	return response, nil
 }
 
-// ParseListProductGroupsLegacyResponse parses an HTTP response from a ListProductGroupsLegacyWithResponse call
-func ParseListProductGroupsLegacyResponse(rsp *http.Response) (*ListProductGroupsLegacyResponse, error) {
-	bodyBytes, err := ioutil.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListProductGroupsLegacyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ProductGroups
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseCreateProductGroupResponse parses an HTTP response from a CreateProductGroupWithResponse call
 func ParseCreateProductGroupResponse(rsp *http.Response) (*CreateProductGroupResponse, error) {
 	bodyBytes, err := ioutil.ReadAll(rsp.Body)
@@ -88777,32 +88029,6 @@ func ParseCreateProductGroupResponse(rsp *http.Response) (*CreateProductGroupRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ProductGroup
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListGroupsAndProductsLegacyResponse parses an HTTP response from a ListGroupsAndProductsLegacyWithResponse call
-func ParseListGroupsAndProductsLegacyResponse(rsp *http.Response) (*ListGroupsAndProductsLegacyResponse, error) {
-	bodyBytes, err := ioutil.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListGroupsAndProductsLegacyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ProductGroupsExpanded
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -88897,32 +88123,6 @@ func ParseUpdateProductGroupResponse(rsp *http.Response) (*UpdateProductGroupRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ProductGroup
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListProductsLegacyResponse parses an HTTP response from a ListProductsLegacyWithResponse call
-func ParseListProductsLegacyResponse(rsp *http.Response) (*ListProductsLegacyResponse, error) {
-	bodyBytes, err := ioutil.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListProductsLegacyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Products
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -89887,58 +89087,6 @@ func ParseSendTransactionReceiptResponse(rsp *http.Response) (*SendTransactionRe
 	response := &SendTransactionReceiptResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseDeprecatedListSubtransactionsResponse parses an HTTP response from a DeprecatedListSubtransactionsWithResponse call
-func ParseDeprecatedListSubtransactionsResponse(rsp *http.Response) (*DeprecatedListSubtransactionsResponse, error) {
-	bodyBytes, err := ioutil.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeprecatedListSubtransactionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Subtransactions
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeprecatedGetSubtransactionResponse parses an HTTP response from a DeprecatedGetSubtransactionWithResponse call
-func ParseDeprecatedGetSubtransactionResponse(rsp *http.Response) (*DeprecatedGetSubtransactionResponse, error) {
-	bodyBytes, err := ioutil.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeprecatedGetSubtransactionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Subtransaction
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
 	}
 
 	return response, nil
