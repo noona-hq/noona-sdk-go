@@ -13377,6 +13377,12 @@ type User struct {
 	DeveloperAdmin *bool      `json:"developer_admin,omitempty"`
 	Email          *string    `json:"email,omitempty"`
 
+	// Whether the primary email address is read-only
+	EmailChangeDisabled *bool `json:"email_change_disabled,omitempty"`
+
+	// Whether the primary email address must be verified before continuing
+	EmailVerificationRequired *bool `json:"email_verification_required,omitempty"`
+
 	// Whether the user's primary email address has been verified
 	EmailVerified *bool      `json:"email_verified,omitempty"`
 	Employees     *Employees `json:"employees,omitempty"`
